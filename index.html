@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#741b36">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Caveat+Brush&family=Mrs+Saint+Delafield&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
 
 <script>
 /* =====================================================================
@@ -99,9 +99,10 @@ const CONFIG = {
   :root{
     --ink:#741b36; --ink-2:#4a1526; --paper:#f9f0e7; --paper-2:#f3e6da;
     --muted:#8b5d68; --hair:rgba(116,27,54,.22);
-    --hand:"Caveat Brush", "Comic Sans MS", cursive;
-    --script:"Mrs Saint Delafield", "Brush Script MT", cursive;
-    --sans:"Jost", system-ui, sans-serif;
+    --serif:"EB Garamond", Garamond, Georgia, serif;
+    --script:"Pinyon Script", "Brush Script MT", cursive;  /* judul */
+    --hand:var(--serif);                                   /* sub judul */
+    --sans:var(--serif);                                   /* teks */
     --sk:255px 15px 225px 15px/15px 225px 15px 255px;
     --sk2:15px 255px 15px 225px/225px 15px 255px 15px;
   }
@@ -109,7 +110,7 @@ const CONFIG = {
   [hidden]{display:none!important}
   html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;background:var(--paper)}
   body{
-    font-family:var(--sans);font-weight:400;font-size:15.5px;line-height:1.7;color:var(--ink-2);
+    font-family:var(--sans);font-weight:400;font-size:17px;line-height:1.65;color:var(--ink-2);
     background-color:var(--paper);
     background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .45 0 0 0 0 .1 0 0 0 0 .2 0 0 0 .07 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
     overflow-x:hidden;
@@ -122,7 +123,7 @@ const CONFIG = {
   svg.ill{display:block;color:var(--ink);overflow:visible}
   svg.ill > g, svg.ill > use{filter:url(#ink)}
 
-  .hand{font-family:var(--hand);font-weight:400;color:var(--ink);line-height:1.05}
+  .hand{font-family:var(--script);font-weight:400;color:var(--ink);line-height:1.15}
   .script{font-family:var(--script);font-weight:400;color:var(--ink);line-height:1}
   .eyebrow{font-size:.72rem;letter-spacing:.34em;text-transform:uppercase;color:var(--ink);font-weight:500}
 
@@ -163,7 +164,7 @@ const CONFIG = {
   section{padding:56px 0 18px;text-align:center;position:relative}
   .head{position:relative;display:inline-block;margin-bottom:6px}
   .head .hand{font-size:clamp(2.3rem,10vw,2.9rem)}
-  .head .kick{font-family:var(--script);font-size:2rem;color:var(--muted);display:block;line-height:.9}
+  .head .kick{font-family:var(--serif);font-style:italic;font-size:1.05rem;letter-spacing:.14em;color:var(--muted);display:block;line-height:1.2}
   .head svg{position:absolute;width:20px;height:20px;color:var(--ink)}
   .head .s1{right:-26px;top:6px}.head .s2{left:-24px;bottom:0;width:14px;height:14px}
   .sub{color:var(--muted);max-width:400px;margin:6px auto 0;font-size:.93rem}
@@ -173,9 +174,19 @@ const CONFIG = {
   /* Hero */
   .hero-arch{display:block;width:min(96%,360px);aspect-ratio:1080/390;object-fit:cover;object-position:50% 24.3%;margin:-6px auto 6px;mix-blend-mode:multiply;-webkit-mask-image:linear-gradient(#000 72%,transparent);mask-image:linear-gradient(#000 72%,transparent)}
   #hero{padding-top:44px}
-  .lettering{font-size:clamp(3.4rem,17vw,4.6rem);line-height:.95;margin-top:6px;position:relative;display:inline-block}
-  .lettering .bow{position:absolute;width:46px;right:-30px;top:-22px;transform:rotate(18deg)}
-  .hero-names{font-size:clamp(2.8rem,12vw,3.6rem);margin:16px 0 0}
+  .lettering{font-size:clamp(3rem,14vw,3.9rem);line-height:1.1;margin-top:6px;position:relative;display:inline-block}
+  .lettering .bow{position:absolute;width:40px;right:-18px;top:-22px;transform:rotate(18deg)}
+  .hero-names{font-size:clamp(2.8rem,12vw,3.4rem);line-height:1.15}
+  .invite-lead{font-style:italic;color:var(--muted);font-size:1rem;margin:14px auto 0;line-height:1.5}
+  .hero-couple{margin-top:14px}
+  .hero-full{font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;color:var(--ink);font-weight:500}
+  .hero-amp{font-size:2.4rem;color:var(--muted);line-height:1;margin:6px 0 2px}
+  .hero-events{display:flex;justify-content:center;gap:0;margin:18px auto 0;max-width:380px}
+  .he{flex:1;padding:4px 10px}
+  .he + .he{border-left:1px solid var(--hair)}
+  .he-t{font-family:var(--script);font-size:1.75rem;color:var(--ink);line-height:1.2}
+  .he-j{font-size:.92rem;color:var(--ink-2)}
+  .he-p{font-size:.85rem;color:var(--muted);font-style:italic;line-height:1.35;margin-top:2px}
   .bigdate{display:flex;align-items:center;justify-content:center;gap:14px;margin:22px 0 2px;position:relative}
   .bigdate span{font-family:var(--hand);font-size:1.5rem;color:var(--ink)}
   .bigdate b{font-family:var(--sans);font-weight:300;font-size:5.2rem;line-height:1;color:transparent;-webkit-text-stroke:1.6px var(--ink)}
@@ -543,6 +554,88 @@ const CONFIG = {
     <use href="#bow" x="58" y="76" width="30" height="21"/>
   </symbol>
 
+  <!-- Wajah kucing (mata terpejam) -->
+  <symbol id="cat-face" viewBox="28 4 90 80">
+    <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
+      <path d="M40 42 C38 30 40 18 45 9 C51 15 56 21 60 25 C67 22 77 22 84 25 C89 20 95 14 101 9 C106 19 107 31 104 42 C110 50 111 62 103 70 C95 78 83 80 72 80 C60 80 47 78 40 70 C33 62 33 50 40 42Z" fill="#f9f0e7" stroke-width="2.2"/>
+      <path d="M48 16 C50 22 52 26 55 28 M98 16 C96 22 93 26 90 28" stroke-width="1.3"/>
+      <path d="M54 53 q5 4 10 0 M80 53 q5 4 10 0" stroke-width="1.8"/>
+      <path d="M70 59 h5 l-2.5 3z" fill="currentColor" stroke-width="1"/>
+      <path d="M72.5 62 q-3 4 -7 2 M72.5 62 q3 4 7 2" stroke-width="1.3"/>
+      <path d="M45 63 l-15 -2 M45 67 l-14 3 M100 63 l15 -2 M100 67 l14 3" stroke-width=".9"/>
+    </g>
+  </symbol>
+
+  <!-- Kucing tiduran (menghadap kanan) -->
+  <symbol id="cat-lounge" viewBox="0 0 170 104">
+    <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
+      <path d="M24 78 C6 74 2 54 14 44 C20 40 28 42 26 48 C24 52 18 50 18 54" stroke-width="8"/>
+      <path d="M24 78 C6 74 2 54 14 44 C20 40 28 42 26 48 C24 52 18 50 18 54" stroke="#f9f0e7" stroke-width="4.4"/>
+      <path d="M8 60 l4 1 M7 68 l4 -1" stroke-width=".9"/>
+      <path d="M30 94 C10 92 10 68 30 60 C50 52 90 52 112 60 C124 66 128 82 124 94 Z" fill="#f9f0e7"/>
+      <path d="M56 57 C68 53 84 53 92 57 C86 64 68 65 56 57Z" fill="currentColor" stroke="none"/>
+      <path d="M42 94 C36 82 42 70 56 70 C68 70 74 82 70 94" stroke-width="1.6"/>
+      <path d="M44 94 C44 90 54 90 56 94" stroke-width="1.3"/>
+      <path d="M102 87 C104 82 110 81 116 81 L146 81 C152 81 153 87 148 87" fill="#f9f0e7" stroke-width="1.8"/>
+      <path d="M98 94 C98 89 102 87 108 87 L144 87 C151 87 152 94 146 94 Z" fill="#f9f0e7" stroke-width="1.8"/>
+      <path d="M141 88.5 v3 M145.5 88.5 v3 M142 82.5 v3 M146 82.5 v3" stroke-width="1"/>
+    </g>
+    <use href="#cat-face" x="90" y="26" width="62" height="55"/>
+    <use href="#daisy" x="97" y="24" width="14" height="14"/>
+    <text x="78" y="36" font-family="Georgia,serif" font-style="italic" font-size="11" fill="currentColor" transform="rotate(-12 78 36)">z</text>
+    <text x="86" y="25" font-family="Georgia,serif" font-style="italic" font-size="8" fill="currentColor" transform="rotate(-12 86 25)">z</text>
+  </symbol>
+
+  <!-- Kucing duduk menjilat kaki (menghadap kiri) -->
+  <symbol id="cat-lick" viewBox="0 0 150 160">
+    <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
+      <path d="M110 140 C130 148 142 130 134 114 C130 106 122 108 124 116" stroke-width="8"/>
+      <path d="M110 140 C130 148 142 130 134 114 C130 106 122 108 124 116" stroke="#f9f0e7" stroke-width="4.4"/>
+      <path d="M46 74 C34 92 30 114 34 134 C36 144 42 150 50 152 L94 152 C104 150 110 142 112 132 C116 112 110 90 98 74 Z" fill="#f9f0e7"/>
+      <path d="M92 92 C102 96 108 106 106 118 C100 122 94 116 92 108Z" fill="currentColor" stroke="none"/>
+      <path d="M40 150 C34 138 38 122 50 120 C60 120 64 134 62 150" stroke-width="1.6"/>
+      <path d="M42 152 C42 147 54 146 58 152" stroke-width="1.5"/>
+      <path d="M84 104 C84 122 85 138 87 151" stroke-width="1.7"/>
+      <path d="M83 151 C84 145 94 146 95 152 M88 152 v-2.5 M92 152 v-2.5" stroke-width="1.5"/>
+      <path d="M58 104 C54 94 54 82 58 72 M70 104 C66 94 66 84 68 76" stroke-width="1.8"/>
+    </g>
+    <g transform="rotate(16 74 44)">
+      <use href="#cat-face" x="38" y="13" width="72" height="64"/>
+      <path d="M66 23 l1.5 6 M72 22 v6.5 M78 23 l-1.5 6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+    </g>
+    <g fill="#f9f0e7" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M53 76 C50 68 58 62 66 65 C72 68 71 76 66 79 C60 82 55 80 53 76Z" stroke-width="1.8"/>
+      <path d="M57 68 l1.4 2 M61 66 l.6 2.2 M65.5 66.5 l-.2 2.2" fill="none" stroke-width="1"/>
+      <path d="M68 61 C70 64 69 67 66 68 C64 67 64 64 66 62Z" fill="currentColor" stroke-width="1"/>
+    </g>
+  </symbol>
+
+  <!-- Buket bunga -->
+  <symbol id="bouquet" viewBox="0 0 120 170">
+    <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.3">
+      <path d="M60 116 C54 94 42 74 30 60 M60 116 C59 94 60 72 60 48 M60 116 C66 94 78 74 90 60 M60 116 C50 90 30 50 18 38 M60 116 C70 90 90 50 104 40 M60 116 C56 92 46 46 44 26 M60 116 C64 92 74 46 78 26"/>
+      <path d="M60 116 L46 164 M60 116 L54 166 M60 116 L62 166 M60 116 L70 163 M60 116 L76 160" stroke-width="1.2"/>
+    </g>
+    <use href="#leaf" x="2" y="72" width="30" height="14" transform="rotate(-150 17 79)"/>
+    <use href="#leaf" x="88" y="74" width="30" height="14" transform="rotate(-30 103 81)"/>
+    <use href="#leaf" x="10" y="92" width="26" height="12" transform="rotate(-130 23 98)"/>
+    <use href="#leaf" x="84" y="94" width="26" height="12" transform="rotate(-50 97 100)"/>
+    <use href="#breath" x="2" y="22" width="30" height="30"/>
+    <use href="#breath" x="88" y="22" width="30" height="30"/>
+    <use href="#breath" x="44" y="4" width="32" height="32"/>
+    <use href="#bud" x="34" y="12" width="14" height="21" transform="rotate(-18 41 22)"/>
+    <use href="#bud" x="72" y="12" width="14" height="21" transform="rotate(18 79 22)"/>
+    <use href="#rose" x="8" y="48" width="36" height="34"/>
+    <use href="#rose" x="76" y="48" width="36" height="34"/>
+    <use href="#daisy" x="30" y="30" width="22" height="22"/>
+    <use href="#daisy" x="68" y="30" width="22" height="22"/>
+    <use href="#daisy" x="22" y="78" width="18" height="18"/>
+    <use href="#daisy" x="80" y="78" width="18" height="18"/>
+    <use href="#rose" x="34" y="40" width="52" height="49"/>
+    <use href="#bud" x="46" y="82" width="12" height="18" transform="rotate(-160 52 91)"/>
+    <use href="#bud" x="62" y="82" width="12" height="18" transform="rotate(160 68 91)"/>
+  </symbol>
+
   <!-- Kucing menari (pita di leher) -->
   <symbol id="cat-dance" viewBox="0 0 124 180">
     <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8">
@@ -602,45 +695,27 @@ const CONFIG = {
 
   <div class="cover-inner">
     <div class="eyebrow">the wedding of</div>
-    <svg class="ill crest" viewBox="0 0 360 340" aria-hidden="true">
+    <svg class="ill crest" viewBox="0 0 360 350" aria-hidden="true">
       <g>
-        <!-- disco & bunga kiri -->
         <use href="#disco" x="30" y="2" width="34" height="45"/>
-        <g transform="translate(-30 6)">
-        <path d="M104 248 C94 210 92 170 96 128" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
-        <path d="M100 160 C88 150 82 138 82 124" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
-        <use href="#leaf" x="82" y="176" width="26" height="12" transform="rotate(-150 95 182)"/>
-        <use href="#leaf" x="102" y="128" width="24" height="11" transform="rotate(-50 114 134)"/>
-        <use href="#leaf" x="86" y="214" width="22" height="10" transform="rotate(-160 97 219)"/>
-        <use href="#breath" x="66" y="96" width="34" height="34"/>
-        <use href="#rose" x="62" y="98" width="40" height="37"/>
-        </g>
-        <!-- gelas & daisy kanan -->
-        <use href="#glasses" x="238" y="20" width="70" height="61"/>
-        <g transform="translate(28 0)">
-        <path d="M258 252 C270 212 268 172 258 132" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
-        <path d="M264 176 C272 168 278 160 280 150 M262 206 C270 200 276 196 282 194" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/>
-        <use href="#leaf" x="262" y="214" width="22" height="10" transform="rotate(-20 273 219)"/>
-        <use href="#leaf" x="244" y="184" width="20" height="9" transform="rotate(200 254 188)"/>
-        <use href="#daisy" x="248" y="118" width="20" height="20"/>
-        <use href="#daisy" x="270" y="138" width="18" height="18"/>
-        <use href="#daisy" x="273" y="184" width="17" height="17"/>
-        <use href="#breath" x="262" y="150" width="26" height="26"/>
-        </g>
-        <use href="#sparkle" x="316" y="72" width="16" height="16"/>
-        <use href="#sparkle" x="20" y="150" width="14" height="14"/>
-        <use href="#sparkle" x="296" y="104" width="10" height="10"/>
+        <use href="#glasses" x="262" y="18" width="70" height="61"/>
+        <use href="#sparkle" x="316" y="96" width="16" height="16"/>
+        <use href="#sparkle" x="24" y="112" width="14" height="14"/>
+        <use href="#sparkle" x="300" y="128" width="10" height="10"/>
+        <use href="#sparkle" x="46" y="170" width="10" height="10"/>
       </g>
       <!-- monogram D S (gambar aset/monogram.png) -->
       <image class="crest-mono" href="aset/monogram.png" x="68" y="-42" width="224" height="398"/>
       <g>
-        <!-- kucing -->
-        <use href="#cat-groom" x="30" y="180" width="122" height="139"/>
-        <use href="#cat-bride" x="208" y="180" width="122" height="139"/>
-        <!-- pita tanggal -->
-        <path d="M118 300 L98 304 L107 314 L96 326 L117 324Z M242 300 L262 304 L253 314 L264 326 L243 324Z" fill="#f9f0e7" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
-        <path d="M118 298 C150 306 210 306 242 298 L244 322 C210 330 150 330 116 322 Z" fill="#f9f0e7" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-        <text id="crest-date" x="180" y="320" text-anchor="middle" font-size="12.5" class="crest-date"></text>
+        <!-- buket bunga di tengah -->
+        <use href="#bouquet" x="116" y="184" width="128" height="181"/>
+        <!-- kiri: kucing tiduran, kanan: kucing jilat kaki -->
+        <use href="#cat-lounge" x="-6" y="244" width="140" height="86"/>
+        <use href="#cat-lick" x="232" y="196" width="122" height="130"/>
+        <!-- pita tanggal yang mengikat buket -->
+        <path d="M136 306 L120 309 L127 318 L118 328 L135 327Z M224 306 L240 309 L233 318 L242 328 L225 327Z" fill="#f9f0e7" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+        <path d="M136 304 C158 310 202 310 224 304 L226 326 C202 332 158 332 134 326 Z" fill="#f9f0e7" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+        <text id="crest-date" x="180" y="323" text-anchor="middle" font-size="12" class="crest-date"></text>
       </g>
     </svg>
     <h1 class="cover-names script" id="cover-names"></h1>
@@ -661,17 +736,24 @@ const CONFIG = {
   <section id="hero">
     <div class="reveal">
       <img class="hero-arch" src="aset/monogram.png" alt="">
-      <div class="eyebrow">bismillah, kami</div>
-      <h2 class="lettering hand">menikah!
+      <h2 class="lettering hand">You're invited
         <svg class="ill bow" viewBox="0 0 80 56" aria-hidden="true"><use href="#bow"/></svg>
       </h2>
-      <div class="hero-names script" id="hero-names"></div>
+      <p class="invite-lead">dengan penuh suka cita,<br>kami mengundang Anda ke pernikahan</p>
+      <div class="hero-couple">
+        <div class="hero-names script" id="hero-pria"></div>
+        <div class="hero-full" id="hero-pria-full"></div>
+        <div class="hero-amp script">&amp;</div>
+        <div class="hero-names script" id="hero-wanita"></div>
+        <div class="hero-full" id="hero-wanita-full"></div>
+      </div>
       <div class="bigdate">
         <svg class="ill disco" viewBox="0 0 50 66" aria-hidden="true"><use href="#disco"/></svg>
         <span id="hero-month"></span><b id="hero-dd"></b><span id="hero-yy"></span>
         <svg class="ill disco2" viewBox="0 0 80 70" aria-hidden="true"><use href="#glasses"/></svg>
       </div>
       <div class="hero-day" id="hero-day"></div>
+      <div class="hero-events" id="hero-events"></div>
 
       <div class="wavy" id="cd-box">
         <svg class="ill cbow a" viewBox="0 0 80 56" aria-hidden="true"><use href="#bow"/></svg>
@@ -877,7 +959,14 @@ const CONFIG = {
   /* ---------- Teks utama ---------- */
   const utama = C.acara[0];
   $("#cover-names").innerHTML = namesHTML;
-  $("#hero-names").innerHTML = namesHTML;
+  $("#hero-pria").textContent = C.pria.panggilan;
+  $("#hero-wanita").textContent = C.wanita.panggilan;
+  $("#hero-pria-full").textContent = C.pria.nama;
+  $("#hero-wanita-full").textContent = C.wanita.nama;
+  $("#hero-events").innerHTML = C.acara.map(ev => `
+    <div class="he"><div class="he-t">${esc(ev.judul)}</div>
+      <div class="he-j">${esc(fmtJam(ev.mulai))} – ${esc(fmtJam(ev.selesai))} ${esc(C.labelZona)}</div>
+      <div class="he-p">${esc(ev.tempat)}</div></div>`).join("");
   $("#closing-names").innerHTML = namesHTML;
   $("#crest-date").textContent = fmt(utama.mulai, { day:"2-digit", month:"2-digit", year:"2-digit" }).replace(/\//g, " · ");
   $("#hero-month").textContent = fmt(utama.mulai, { month:"long" }).toLowerCase();
