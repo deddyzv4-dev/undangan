@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pembuat Link Tamu</title>
+<meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--wine:#741b36;--cream:#f9f0e7;--paper:#fffaf4;--line:#ecd9cb;--muted:#8a6470;--ink:#3f1b26;--rose:#e091a0}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--cream);color:var(--ink);font-family:"Quicksand",system-ui,sans-serif;line-height:1.6;padding:28px 16px 60px}
+  .wrap{max-width:760px;margin:0 auto}
+  h1{font-family:"Fraunces",serif;color:var(--wine);font-size:1.8rem}
+  .sub{color:var(--muted);margin-bottom:22px}
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:20px;margin-bottom:18px}
+  label{display:grid;gap:6px;font-weight:700;color:var(--wine);font-size:.9rem;margin-bottom:14px}
+  label small{font-weight:500;color:var(--muted)}
+  input,textarea{font:inherit;color:var(--ink);background:var(--cream);border:1.5px solid var(--line);border-radius:12px;padding:.7em .85em;width:100%}
+  textarea{min-height:120px;resize:vertical}
+  input:focus,textarea:focus{outline:none;border-color:var(--rose)}
+  .btn{display:inline-flex;align-items:center;gap:6px;background:var(--wine);color:#fff;border:0;border-radius:999px;padding:.6em 1.2em;font:inherit;font-weight:700;font-size:.85rem;cursor:pointer;text-decoration:none}
+  .btn.ghost{background:transparent;color:var(--wine);box-shadow:0 0 0 1.5px var(--wine) inset}
+  .row{display:grid;gap:10px;padding:14px 0;border-top:1px dashed var(--line)}
+  .row:first-child{border-top:0}
+  .row b{color:var(--wine)}
+  .row code{font-size:.8rem;word-break:break-all;color:var(--muted)}
+  .acts{display:flex;gap:8px;flex-wrap:wrap}
+  .top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+  #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:9px 16px;border-radius:999px;font-weight:600;font-size:.88rem;opacity:0;transition:.3s;pointer-events:none}
+  #toast.show{opacity:1}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>🐾 Pembuat Link Tamu</h1>
+  <p class="sub">Tulis nama tamu satu per baris. Setiap tamu mendapat link pribadi dan namanya muncul di sampul undangan.</p>
+
+  <div class="card">
+    <label>Alamat website undangan
+      <input id="base" placeholder="https://undangan-kalian.netlify.app/">
+      <small>Alamat setelah website di-online-kan (lihat README).</small>
+    </label>
+    <label>Daftar nama tamu
+      <textarea id="names" placeholder="Bapak Budi &amp; Keluarga&#10;Sinta Rahma&#10;Teman-teman Kantor"></textarea>
+    </label>
+    <label>Template pesan WhatsApp
+      <textarea id="tpl"></textarea>
+      <small>Gunakan {nama} dan {link} — akan diganti otomatis.</small>
+    </label>
+  </div>
+
+  <div class="card">
+    <div class="top"><b style="color:var(--wine)" id="count">0 tamu</b>
+      <button class="btn ghost" id="copy-all">Salin semua (nama + link)</button></div>
+    <div id="out"></div>
+  </div>
+</div>
+<div id="toast" role="status"></div>
+
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const DEF_TPL = `Kepada Yth.
+{nama}
+
+Tanpa mengurangi rasa hormat, perkenankan kami mengundang Bapak/Ibu/Saudara/i untuk menghadiri acara pernikahan kami.
+
+Info lengkap acara bisa dilihat di:
+{link}
+
+Merupakan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.
+
+Terima kasih 🙏💕`;
+
+const store = { get(k){ try { return localStorage.getItem(k); } catch { return null; } }, set(k,v){ try { localStorage.setItem(k,v); } catch {} } };
+$("#base").value = store.get("lk-base") || (location.protocol.startsWith("http") ? location.href.replace(/buat-link\.html.*$/, "") : "");
+$("#names").value = store.get("lk-names") || "";
+$("#tpl").value = store.get("lk-tpl") || DEF_TPL;
+
+function toast(m){ const t = $("#toast"); t.textContent = m; t.classList.add("show"); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove("show"), 1800); }
+async function copy(text, m){ try { await navigator.clipboard.writeText(text); } catch { const ta=document.createElement("textarea"); ta.value=text; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove(); } toast(m); }
+
+let rows = [];
+function build(){
+  store.set("lk-base", $("#base").value); store.set("lk-names", $("#names").value); store.set("lk-tpl", $("#tpl").value);
+  let base = $("#base").value.trim() || "https://undangan-kalian.netlify.app/";
+  base = base.split("?")[0];
+  const names = $("#names").value.split("\n").map(s => s.trim()).filter(Boolean);
+  rows = names.map(n => {
+    const link = `${base}?to=${encodeURIComponent(n)}`;
+    const msg = $("#tpl").value.replaceAll("{nama}", n).replaceAll("{link}", link);
+    return { n, link, msg };
+  });
+  $("#count").textContent = `${rows.length} tamu`;
+  $("#out").innerHTML = rows.length ? rows.map((r, i) => `
+    <div class="row"><b>${esc(r.n)}</b><code>${esc(r.link)}</code>
+      <div class="acts">
+        <button class="btn ghost" data-i="${i}" data-a="link">Salin link</button>
+        <button class="btn ghost" data-i="${i}" data-a="msg">Salin pesan</button>
+        <a class="btn" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(r.msg)}">Kirim via WhatsApp</a>
+      </div></div>`).join("") : `<p style="color:var(--muted)">Belum ada nama.</p>`;
+}
+$("#out").addEventListener("click", e => {
+  const b = e.target.closest("button[data-i]"); if (!b) return;
+  const r = rows[b.dataset.i];
+  b.dataset.a === "link" ? copy(r.link, "Link disalin") : copy(r.msg, "Pesan disalin");
+});
+$("#copy-all").onclick = () => copy(rows.map(r => `${r.n}\t${r.link}`).join("\n"), "Semua link disalin");
+["base","names","tpl"].forEach(id => $("#" + id).addEventListener("input", build));
+build();
+</script>
+</body>
+</html>

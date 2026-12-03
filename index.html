@@ -1,0 +1,1132 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Undangan Pernikahan</title>
+<meta name="description" content="Undangan pernikahan digital">
+<meta name="theme-color" content="#741b36">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat+Brush&family=Mrs+Saint+Delafield&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<script>
+/* =====================================================================
+   ✏️  UBAH DATA UNDANGAN DI SINI SAJA
+   ===================================================================== */
+const CONFIG = {
+  pria: {
+    panggilan: "Deddy",
+    nama: "Deddy Zakaria",
+    keterangan: "Putra dari",
+    ayah: "Bapak [Nama Ayah]",
+    ibu: "Ibu [Nama Ibu]",
+    instagram: "",                 // tanpa @, kosongkan "" jika tidak ada
+    foto: ""                       // contoh: "foto/deddy.jpg" — kosong = ilustrasi kucing
+  },
+  wanita: {
+    panggilan: "Lala",
+    nama: "Sabila Restu Amalia",
+    keterangan: "Putri dari",
+    ayah: "Bapak [Nama Ayah]",
+    ibu: "Ibu [Nama Ibu]",
+    instagram: "",
+    foto: ""
+  },
+
+  zonaWaktu: "Asia/Jakarta",
+  labelZona: "WIB",
+
+  // Acara pertama dipakai untuk hitung mundur.
+  // ikon: "cincin" | "gelas" | "kue" | "disko"
+  acara: [
+    {
+      judul: "Akad Nikah", ikon: "cincin",
+      mulai:   "2027-02-14T08:00:00+07:00",
+      selesai: "2027-02-14T10:00:00+07:00",
+      tempat:  "[Nama Tempat Akad]",
+      alamat:  "[Alamat lengkap], Bandung",
+      maps:    "https://maps.google.com/?q=Bandung"
+    },
+    {
+      judul: "Resepsi", ikon: "gelas",
+      mulai:   "2027-02-14T11:00:00+07:00",
+      selesai: "2027-02-14T14:00:00+07:00",
+      tempat:  "[Nama Tempat Resepsi]",
+      alamat:  "[Alamat lengkap], Bandung",
+      maps:    "https://maps.google.com/?q=Bandung"
+    }
+  ],
+
+  salamPembuka: "Assalamu'alaikum Warahmatullahi Wabarakatuh",
+  salamPenutup: "Wassalamu'alaikum Warahmatullahi Wabarakatuh",
+  kutipan: {
+    teks: "Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu pasangan dari jenismu sendiri, supaya kamu merasa tenteram kepadanya, dan dijadikan-Nya di antaramu rasa kasih dan sayang.",
+    sumber: "QS. Ar-Rum: 21"
+  },
+
+  // Warna dress code (kosongkan [] untuk menyembunyikan bagian ini)
+  dressCode: {
+    teks: "Kami akan sangat senang jika Anda berkenan menyesuaikan pakaian dengan palet warna hari bahagia kami.",
+    warna: ["#741b36", "#c98b95", "#efd9cf", "#f9f0e7", "#3a2a2c"]
+  },
+
+  // Foto galeri, contoh: ["foto/1.jpg", "foto/2.jpg"]. Kosong = ilustrasi contoh.
+  galeri: [],
+
+  // File musik (mp3) di folder yang sama, atau URL. Kosongkan "" untuk mematikan musik.
+  musik: "musik.mp3",
+
+  amplop: {
+    mempelai: [
+      { bank: "BCA",     nomor: "1234567890",   atasNama: "Deddy Zakaria" },
+      { bank: "Mandiri", nomor: "1300012345678", atasNama: "Sabila Restu Amalia" }
+    ],
+    orangTua: [
+      { label: "Orang tua Deddy", bank: "BRI", nomor: "0123456789012345", atasNama: "[Nama Ayah]" },
+      { label: "Orang tua Lala",  bank: "BNI", nomor: "0987654321",       atasNama: "[Nama Ayah]" }
+    ],
+    // Alamat kirim kado. Kosongkan alamat ("") untuk menyembunyikan.
+    kado: { penerima: "Sabila Restu Amalia", alamat: "[Alamat pengiriman kado]" }
+  },
+
+  // URL Web App Google Apps Script (lihat README). Kosong = mode contoh.
+  rsvpEndpoint: ""
+};
+</script>
+
+<style>
+  :root{
+    --ink:#741b36; --ink-2:#4a1526; --paper:#f9f0e7; --paper-2:#f3e6da;
+    --muted:#8b5d68; --hair:rgba(116,27,54,.22);
+    --hand:"Caveat Brush", "Comic Sans MS", cursive;
+    --script:"Mrs Saint Delafield", "Brush Script MT", cursive;
+    --sans:"Jost", system-ui, sans-serif;
+    --sk:255px 15px 225px 15px/15px 225px 15px 255px;
+    --sk2:15px 255px 15px 225px/225px 15px 255px 15px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  [hidden]{display:none!important}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;background:var(--paper)}
+  body{
+    font-family:var(--sans);font-weight:400;font-size:15.5px;line-height:1.7;color:var(--ink-2);
+    background-color:var(--paper);
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .45 0 0 0 0 .1 0 0 0 0 .2 0 0 0 .07 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+    overflow-x:hidden;
+  }
+  body.locked{overflow:hidden;height:100dvh}
+  img{max-width:100%;display:block}
+  button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+  a{color:inherit}
+  :focus-visible{outline:2px dashed var(--ink);outline-offset:4px}
+  svg.ill{display:block;color:var(--ink);overflow:visible}
+  svg.ill > g, svg.ill > use{filter:url(#ink)}
+
+  .hand{font-family:var(--hand);font-weight:400;color:var(--ink);line-height:1.05}
+  .script{font-family:var(--script);font-weight:400;color:var(--ink);line-height:1}
+  .eyebrow{font-size:.72rem;letter-spacing:.34em;text-transform:uppercase;color:var(--ink);font-weight:500}
+
+  /* Tombol & bingkai bergaris tangan */
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:.5em;
+    padding:.7em 1.7em;border:1.6px solid var(--ink);border-radius:var(--sk);
+    color:var(--ink);font-weight:500;font-size:.92rem;letter-spacing:.04em;text-decoration:none;
+    background:transparent;transition:background .2s,color .2s,transform .2s;
+  }
+  .btn:nth-of-type(even){border-radius:var(--sk2)}
+  .btn:hover{background:var(--ink);color:var(--paper);transform:rotate(-1deg)}
+  .btn.solid{background:var(--ink);color:var(--paper)}
+  .btn.solid:hover{background:var(--ink-2)}
+  .btn svg{width:1.1em;height:1.1em}
+  .sk{border:1.5px solid var(--ink);border-radius:var(--sk)}
+  .sk2{border:1.5px solid var(--ink);border-radius:var(--sk2)}
+
+  /* ---------- Sampul ---------- */
+  #cover{
+    position:fixed;inset:0;z-index:50;background:inherit;background-color:var(--paper);
+    display:flex;align-items:center;justify-content:center;text-align:center;
+    padding:20px 16px;overflow:hidden;transition:transform 1s cubic-bezier(.7,0,.2,1);
+  }
+  #cover.open{transform:translateY(-100%);pointer-events:none}
+  .cover-inner{position:relative;z-index:2;width:100%;max-width:420px}
+  .crest{width:min(320px,82vw,44vh);margin:6px auto 0;overflow:visible}
+  .crest-mono{mix-blend-mode:multiply}
+  .cover-names{font-size:clamp(3rem,13vw,4rem);margin:-4px 0 0}
+  .guest{margin:10px auto 18px;max-width:320px}
+  .guest small{display:block;color:var(--muted);font-size:.82rem}
+  .guest-name{font-family:var(--hand);font-size:1.75rem;color:var(--ink);line-height:1.2;margin-top:2px;word-break:break-word}
+  .guest .note{font-size:.7rem;color:var(--muted);margin-top:4px}
+  .float-spark{position:absolute;width:18px;height:18px;color:var(--ink);animation:twinkle 3s ease-in-out infinite}
+
+  /* ---------- Layout ---------- */
+  main{max-width:520px;margin:0 auto;padding:0 20px 90px;position:relative;background:inherit}
+  section{padding:56px 0 18px;text-align:center;position:relative}
+  .head{position:relative;display:inline-block;margin-bottom:6px}
+  .head .hand{font-size:clamp(2.3rem,10vw,2.9rem)}
+  .head .kick{font-family:var(--script);font-size:2rem;color:var(--muted);display:block;line-height:.9}
+  .head svg{position:absolute;width:20px;height:20px;color:var(--ink)}
+  .head .s1{right:-26px;top:6px}.head .s2{left:-24px;bottom:0;width:14px;height:14px}
+  .sub{color:var(--muted);max-width:400px;margin:6px auto 0;font-size:.93rem}
+  .divider{width:min(300px,86%);margin:34px auto 0}
+  .squiggle{width:100%;height:46px;margin:30px 0 -10px}
+
+  /* Hero */
+  .hero-arch{display:block;width:min(96%,360px);aspect-ratio:1080/390;object-fit:cover;object-position:50% 24.3%;margin:-6px auto 6px;mix-blend-mode:multiply;-webkit-mask-image:linear-gradient(#000 72%,transparent);mask-image:linear-gradient(#000 72%,transparent)}
+  #hero{padding-top:44px}
+  .lettering{font-size:clamp(3.4rem,17vw,4.6rem);line-height:.95;margin-top:6px;position:relative;display:inline-block}
+  .lettering .bow{position:absolute;width:46px;right:-30px;top:-22px;transform:rotate(18deg)}
+  .hero-names{font-size:clamp(2.8rem,12vw,3.6rem);margin:16px 0 0}
+  .bigdate{display:flex;align-items:center;justify-content:center;gap:14px;margin:22px 0 2px;position:relative}
+  .bigdate span{font-family:var(--hand);font-size:1.5rem;color:var(--ink)}
+  .bigdate b{font-family:var(--sans);font-weight:300;font-size:5.2rem;line-height:1;color:transparent;-webkit-text-stroke:1.6px var(--ink)}
+  .bigdate{margin-top:30px}
+  .bigdate .disco{width:34px;align-self:flex-start;margin-top:-26px}
+  .bigdate .disco2{width:46px;align-self:flex-start;margin-top:-8px}
+  .hero-day{color:var(--muted);letter-spacing:.08em}
+  .hero-toast{width:110px;margin:18px auto 0}
+
+  /* Countdown wavy frame */
+  .wavy{position:relative;padding:24px 14px 20px;margin:30px auto 18px;max-width:360px}
+  .wavy > svg.frame{position:absolute;inset:0;width:100%;height:100%;color:var(--ink);overflow:visible;pointer-events:none}
+  .wavy .cbow{position:absolute;width:34px;color:var(--ink)}
+  .wavy .cbow.a{left:-12px;top:-14px;transform:rotate(-20deg)}
+  .wavy .cbow.b{right:-12px;top:-14px;transform:rotate(20deg)}
+  .wavy .cbow.c{left:-12px;bottom:-16px;transform:rotate(200deg)}
+  .wavy .cbow.d{right:-12px;bottom:-16px;transform:rotate(160deg)}
+  .cd-title{font-family:var(--script);font-size:2rem;color:var(--ink);line-height:1}
+  .countdown{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:8px}
+  .cd b{display:block;font-weight:300;font-size:2rem;color:var(--ink);line-height:1.1}
+  .cd span{font-size:.72rem;color:var(--muted);letter-spacing:.06em}
+  .cd-done{font-family:var(--hand);font-size:1.5rem;color:var(--ink);margin-top:8px}
+
+  /* Salam */
+  .quote{font-weight:300;font-style:italic;font-size:1rem;color:var(--ink-2);max-width:420px;margin:0 auto}
+  .quote-src{margin-top:8px;font-weight:500;color:var(--ink);font-size:.85rem;letter-spacing:.06em}
+  .salam{font-family:var(--hand);font-size:1.45rem;color:var(--ink);margin:26px 0 6px;line-height:1.25}
+  .salam-text{color:var(--ink-2);max-width:420px;margin:0 auto}
+  .salam-text b{font-family:var(--hand);font-weight:400;font-size:1.25em;color:var(--ink)}
+
+  /* Mempelai */
+  .couple{display:grid;gap:10px;margin-top:20px}
+  .portrait{position:relative;width:200px;height:250px;margin:0 auto 6px}
+  .portrait .oval{position:absolute;left:24px;top:32px;width:152px;height:196px;border-radius:50%;overflow:hidden;background:var(--paper-2);display:grid;place-items:end center}
+  .portrait .oval img{width:100%;height:100%;object-fit:cover}
+  .portrait .oval svg{width:82%;margin-bottom:6px}
+  .portrait > svg{position:absolute;inset:0;width:100%;height:100%}
+  .person h3{font-size:3.6rem;margin-top:4px}
+  .person .full{font-weight:500;font-size:1.08rem;color:var(--ink);letter-spacing:.02em}
+  .person p{color:var(--muted);font-size:.9rem}
+  .ig{display:inline-flex;align-items:center;gap:6px;margin-top:10px;font-size:.85rem;color:var(--ink);text-decoration:none;padding:.3em 1em}
+  .ig svg{width:15px;height:15px}
+  .and{font-size:4rem;color:var(--muted);line-height:.8;margin:6px 0}
+
+  /* Acara */
+  .events{display:grid;gap:26px;margin-top:26px}
+  .event{padding:26px 20px 22px;position:relative;background:rgba(255,255,255,.25)}
+  .event .icon{width:76px;height:64px;margin:-58px auto 4px;background:var(--paper);padding:0 6px}
+  .event h3{font-size:2.1rem}
+  .event .when{margin:8px 0 6px;font-weight:500;color:var(--ink)}
+  .event .when small{display:block;font-weight:400;color:var(--muted);font-size:.9rem}
+  .event .place{font-family:var(--hand);font-size:1.3rem;color:var(--ink);margin-top:10px;line-height:1.2}
+  .event .addr{color:var(--muted);font-size:.9rem}
+  .mapwrap{margin:16px 0 14px;padding:6px;border:1.5px solid var(--ink);border-radius:var(--sk2)}
+  .mapwrap iframe{display:block;width:100%;height:170px;border:0;border-radius:200px 12px 180px 12px/12px 180px 12px 200px;filter:grayscale(1) sepia(.35) contrast(.92);background:var(--paper-2)}
+  .event .actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+
+  /* Galeri */
+  .gallery{display:grid;grid-template-columns:1fr 1fr;gap:18px 14px;margin-top:26px;padding:0 4px}
+  .polaroid{background:#fffdf9;padding:8px 8px 30px;box-shadow:0 6px 16px -10px rgba(74,21,38,.5);position:relative;transform:rotate(var(--r,-2deg));transition:transform .3s}
+  .polaroid:nth-child(even){--r:2.5deg;margin-top:14px}
+  .polaroid:nth-child(3n){--r:-1deg}
+  .polaroid:hover{transform:rotate(0) scale(1.03)}
+  .polaroid::before{content:"";position:absolute;top:-10px;left:50%;width:58px;height:20px;transform:translateX(-50%) rotate(-4deg);background:rgba(201,139,149,.38);border-left:1px dashed rgba(116,27,54,.25);border-right:1px dashed rgba(116,27,54,.25)}
+  .polaroid .ph{aspect-ratio:4/5;background:var(--paper-2);display:grid;place-items:center;overflow:hidden}
+  .polaroid .ph img{width:100%;height:100%;object-fit:cover}
+  .polaroid .ph svg{width:70%;max-height:80%}
+  .polaroid figcaption{position:absolute;bottom:4px;left:0;right:0;font-family:var(--hand);color:var(--ink);font-size:1.05rem}
+  button.polaroid{display:block;width:100%;text-align:center}
+  .ph-note{margin-top:16px;font-size:.8rem;color:var(--muted)}
+  dialog#lightbox{border:0;background:transparent;max-width:100vw;max-height:100vh;width:100vw;height:100vh;padding:0}
+  dialog#lightbox::backdrop{background:rgba(42,10,20,.9)}
+  .lb-wrap{width:100%;height:100%;display:grid;place-items:center;padding:56px 12px}
+  .lb-wrap img{max-height:82vh;max-width:100%;object-fit:contain;border:8px solid #fffdf9}
+  .lb-btn{position:fixed;width:46px;height:46px;border-radius:50%;background:var(--paper);color:var(--ink);display:grid;place-items:center;font-size:1.5rem}
+  .lb-close{top:14px;right:14px}.lb-prev{left:12px;top:50%}.lb-next{right:12px;top:50%}
+
+  /* Dress code */
+  .swatches{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:18px}
+  .swatches span{width:52px;height:46px;border:1.5px solid var(--ink);border-radius:58% 42% 55% 45%/48% 60% 40% 52%}
+  .swatches span:nth-child(2n){border-radius:40% 60% 45% 55%/60% 45% 55% 40%}
+  .swatches span:nth-child(3n){border-radius:55% 45% 62% 38%/42% 55% 45% 58%}
+
+  /* RSVP */
+  form.rsvp{text-align:left;display:grid;gap:22px;margin-top:22px}
+  .field{display:grid;gap:4px}
+  .field > span{font-size:.85rem;color:var(--muted)}
+  input,textarea,select{font:inherit;color:var(--ink-2);background:transparent;width:100%}
+  input,select{border:0;border-bottom:1.5px solid var(--ink);padding:.45em .1em;border-radius:0}
+  select{appearance:none;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'><path d='M1 1l5 5 5-5' fill='none' stroke='%23741b36' stroke-width='1.5' stroke-linecap='round'/></svg>") right 4px center/12px no-repeat}
+  textarea{border:1.5px solid var(--ink);border-radius:var(--sk2);padding:.8em 1em;min-height:110px;resize:vertical}
+  input:focus,textarea:focus,select:focus{outline:none;background-color:rgba(255,255,255,.4)}
+  .radios{display:grid;gap:8px;margin-top:4px}
+  .radios label{display:flex;align-items:center;gap:12px;cursor:pointer}
+  .radios input{position:absolute;opacity:0;pointer-events:none;width:auto}
+  .radios i{width:20px;height:20px;border:1.5px solid var(--ink);border-radius:48% 52% 45% 55%;display:grid;place-items:center;flex:none}
+  .radios i::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--ink);transform:scale(0);transition:transform .2s}
+  .radios input:checked + i::after{transform:scale(1)}
+  .radios input:focus-visible + i{outline:2px dashed var(--ink);outline-offset:3px}
+  .form-note{font-size:.78rem;color:var(--muted);padding:10px 14px;border:1px dashed var(--ink);border-radius:var(--sk)}
+  form.rsvp .btn{justify-self:center}
+  .stats{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin:34px 0 16px;font-size:.88rem;color:var(--muted)}
+  .stats b{font-family:var(--hand);font-weight:400;font-size:1.5rem;color:var(--ink);margin-right:4px}
+  .wishes{display:grid;gap:14px;max-height:540px;overflow-y:auto;padding:6px 6px 10px;text-align:left;scrollbar-width:thin}
+  .wish{padding:14px 18px;background:rgba(255,255,255,.3)}
+  .wish:nth-child(even){border-radius:var(--sk2)}
+  .wish .top{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+  .wish .nm{font-family:var(--hand);font-size:1.3rem;color:var(--ink)}
+  .wish .bd{font-size:.7rem;letter-spacing:.06em;color:var(--muted);text-transform:uppercase}
+  .wish p{font-size:.93rem;margin-top:2px;white-space:pre-wrap;word-break:break-word}
+  .wish time{font-size:.72rem;color:var(--muted)}
+  .empty{color:var(--muted);text-align:center;padding:20px;font-size:.9rem}
+
+  /* Amplop */
+  .tabs{display:inline-flex;gap:10px;margin:22px auto 22px}
+  .tabs button{padding:.45em 1.4em;border:1.5px solid var(--ink);border-radius:var(--sk);color:var(--ink);font-weight:500;font-size:.9rem;transition:.2s}
+  .tabs button:nth-child(2){border-radius:var(--sk2)}
+  .tabs button[aria-selected="true"]{background:var(--ink);color:var(--paper)}
+  .acc-list{display:grid;gap:16px}
+  .acc{display:grid;grid-template-columns:62px 1fr;gap:14px;align-items:center;text-align:left;padding:16px 18px;background:rgba(255,255,255,.3)}
+  .acc:nth-child(even){border-radius:var(--sk2)}
+  .acc svg{width:62px}
+  .acc .lbl{font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+  .acc .bank{font-family:var(--hand);font-size:1.45rem;color:var(--ink);line-height:1.1}
+  .acc .num{font-size:1.15rem;letter-spacing:.1em;font-weight:500;color:var(--ink-2);font-variant-numeric:tabular-nums;word-break:break-all}
+  .acc .holder{font-size:.85rem;color:var(--muted)}
+  .acc .btn{padding:.3em 1em;font-size:.8rem;margin-top:8px}
+  .gift{margin-top:22px;padding:20px}
+  .gift svg{width:60px;margin:0 auto 4px}
+  .gift h4{font-family:var(--hand);font-weight:400;font-size:1.6rem;color:var(--ink)}
+  .gift p{color:var(--muted);font-size:.92rem;margin:4px 0 14px}
+
+  /* Penutup */
+  .dance{width:min(340px,92%);margin:6px auto 0}
+  .dance .d{transform-box:fill-box;transform-origin:50% 70%;animation:dance 2.4s ease-in-out infinite}
+  .dance .d:nth-child(2n){animation-delay:-.6s;animation-direction:alternate-reverse}
+  .dance .d:nth-child(3n){animation-delay:-1.2s}
+  #penutup .names{font-size:3.4rem;margin-top:6px}
+  footer{text-align:center;color:var(--muted);font-size:.78rem;padding:10px 16px 40px}
+
+  /* Musik */
+  #music{position:fixed;right:16px;bottom:18px;z-index:40;width:54px;height:54px;border:1.6px solid var(--ink);border-radius:48% 52% 50% 50%/52% 48% 52% 48%;background:var(--paper);color:var(--ink);display:none;place-items:center;box-shadow:0 6px 18px -8px rgba(74,21,38,.5)}
+  #music.show{display:grid}
+  #music svg{width:30px;height:38px}
+  #music.playing svg{animation:sway 2s ease-in-out infinite}
+  #music .slash{display:none}
+  #music.paused .slash{display:block}
+
+  #toast{position:fixed;left:50%;bottom:90px;transform:translate(-50%,20px);background:var(--ink);color:var(--paper);padding:9px 18px;border-radius:var(--sk);font-size:.88rem;opacity:0;transition:.3s;z-index:60;pointer-events:none;white-space:nowrap}
+  #toast.show{opacity:1;transform:translate(-50%,0)}
+
+  .reveal{opacity:0;transform:translateY(22px);transition:opacity .9s ease, transform .9s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  @keyframes twinkle{50%{opacity:.25;transform:scale(.7) rotate(20deg)}}
+  @keyframes sway{50%{transform:rotate(-8deg)}}
+  @keyframes dance{0%,100%{transform:rotate(-6deg) translateY(0)}50%{transform:rotate(6deg) translateY(-6px)}}
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important}
+    .reveal{opacity:1;transform:none}
+  }
+  @media (min-width:640px){
+    html{background:var(--ink)}
+    main{margin:28px auto;box-shadow:0 30px 60px -30px rgba(0,0,0,.6);border-radius:4px}
+    .couple{grid-template-columns:1fr auto 1fr;align-items:start}
+    .and{align-self:center}
+  }
+</style>
+</head>
+<body class="locked">
+
+<!-- ================= Ilustrasi (gaya sketsa tinta) ================= -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+<defs>
+  <filter id="ink" x="-4%" y="-4%" width="108%" height="108%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="8" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="2.2" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+
+  <symbol id="sparkle" viewBox="-10 -10 20 20">
+    <path d="M0 -9 C.8 -3 3 -.8 9 0 C3 .8 .8 3 0 9 C-.8 3 -3 .8 -9 0 C-3 -.8 -.8 -3 0 -9Z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>
+  </symbol>
+
+  <symbol id="burst" viewBox="-30 -30 60 60">
+    <g stroke="currentColor" stroke-width="1.3" stroke-linecap="round">
+      <path d="M3 0 L26 0 M2.6 1.5 L13.9 8 M1.5 2.6 L13 22.5 M0 3 L0 16 M-1.5 2.6 L-13 22.5 M-2.6 1.5 L-13.9 8 M-3 0 L-26 0 M-2.6 -1.5 L-13.9 -8 M-1.5 -2.6 L-13 -22.5 M0 -3 L0 -16 M1.5 -2.6 L13 -22.5 M2.6 -1.5 L13.9 -8"/>
+    </g>
+  </symbol>
+
+  <symbol id="daisy" viewBox="-13 -13 26 26">
+    <g fill="#f9f0e7" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round">
+      <path d="M0 -3 C-2.2 -6 -2.2 -10.5 0 -12 C2.2 -10.5 2.2 -6 0 -3Z"/>
+      <path d="M0 -3 C-2.2 -6 -2.2 -10.5 0 -12 C2.2 -10.5 2.2 -6 0 -3Z" transform="rotate(45)"/>
+      <path d="M0 -3 C-2.2 -6 -2.2 -10.5 0 -12 C2.2 -10.5 2.2 -6 0 -3Z" transform="rotate(90)"/>
+      <path d="M0 -3 C-2.2 -6 -2.2 -10.5 0 -12 C2.2 -10.5 2.2 -6 0 -3Z" transform="rotate(135)"/>
+      <path d="M0 -3 C-2.2 -6 -2.2 -10.5 0 -12 C2.2 -10.5 2.2 -6 0 -3Z" transform="rotate(180)"/>
+      <path d="M0 -3 C-2.2 -6 -2.2 -10.5 0 -12 C2.2 -10.5 2.2 -6 0 -3Z" transform="rotate(225)"/>
+      <path d="M0 -3 C-2.2 -6 -2.2 -10.5 0 -12 C2.2 -10.5 2.2 -6 0 -3Z" transform="rotate(270)"/>
+      <path d="M0 -3 C-2.2 -6 -2.2 -10.5 0 -12 C2.2 -10.5 2.2 -6 0 -3Z" transform="rotate(315)"/>
+      <circle r="3"/>
+    </g>
+    <circle r="1" fill="currentColor"/>
+  </symbol>
+
+  <symbol id="leaf" viewBox="0 0 30 14">
+    <path d="M1 7 C7 1 20 .6 29 6.5 C20 13.4 8 13.6 1 7Z" fill="#f9f0e7" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
+    <path d="M3 7 C11 7 19 6.8 26 6.6 M11 7 l4 -3 M17 6.8 l4 -3 M13 7 l4 3" fill="none" stroke="currentColor" stroke-width=".8" stroke-linecap="round"/>
+  </symbol>
+
+  <symbol id="rose" viewBox="0 0 60 56">
+    <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M9 29 C7 17 17 7 30 8 C39 8 46 13 49 20 C54 29 51 41 43 47 C36 52 23 53 16 47 C11 43 9 36 9 29Z" fill="#f9f0e7" stroke-width="1.8"/>
+      <path d="M13 25 C19 18 30 18 36 24 C40 28 40 35 36 39" stroke-width="1.3"/>
+      <path d="M30 29 C27 29 26 25 29 24 C33 23 35 27 33 31 C31 35 25 35 23 31 C20 25 24 19 31 19 C37 19 41 24 41 30" stroke-width="1.3"/>
+      <path d="M16 47 C19 41 23 39 27 41 M43 47 C41 41 38 39 34 40 M49 20 C45 22 42 22 40 20" stroke-width="1.1"/>
+    </g>
+  </symbol>
+
+  <symbol id="bud" viewBox="0 0 20 30">
+    <g fill="#f9f0e7" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M10 2 C4 6 3 14 10 16 C17 14 16 6 10 2Z"/>
+      <path d="M5 12 C6 18 9 19 10 20 C11 19 14 18 15 12"/>
+      <path d="M10 20 V29" fill="none"/>
+    </g>
+  </symbol>
+
+  <symbol id="breath" viewBox="0 0 40 40">
+    <path d="M20 39 C20 30 19 22 14 14 M19 28 C23 22 28 18 32 12 M18 22 C14 20 10 19 6 18 M14 14 C15 10 17 7 19 5 M27 18 C28 13 27 10 25 7" fill="none" stroke="currentColor" stroke-width=".9" stroke-linecap="round"/>
+    <g fill="#f9f0e7" stroke="currentColor" stroke-width=".9">
+      <circle cx="14" cy="13" r="1.9"/><circle cx="10.5" cy="10" r="1.8"/><circle cx="16.5" cy="9" r="1.7"/>
+      <circle cx="32" cy="11" r="1.9"/><circle cx="34.5" cy="7" r="1.7"/><circle cx="29" cy="8" r="1.8"/>
+      <circle cx="6" cy="17" r="1.9"/><circle cx="3.5" cy="13" r="1.7"/><circle cx="9" cy="14" r="1.6"/>
+      <circle cx="19" cy="4.5" r="1.9"/><circle cx="22.5" cy="6.5" r="1.6"/><circle cx="25" cy="6" r="1.7"/><circle cx="28" cy="3.5" r="1.6"/>
+    </g>
+  </symbol>
+
+  <symbol id="bow" viewBox="0 0 80 56">
+    <g fill="#f9f0e7" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M38 26 C33 34 26 40 20 50 L25 48 L27 54 C32 44 37 36 41 28Z"/>
+      <path d="M42 26 C47 34 54 40 60 50 L55 48 L53 54 C48 44 43 36 39 28Z"/>
+      <path d="M40 22 C32 10 12 6 12 18 C12 30 30 30 40 22Z"/>
+      <path d="M40 22 C48 10 68 6 68 18 C68 30 50 30 40 22Z"/>
+      <path d="M16 16 C24 18 32 20 38 22 M64 16 C56 18 48 20 42 22" fill="none" stroke-width="1"/>
+      <path d="M36 19 C38 17 42 17 44 19 C45 23 43 26 40 26 C37 26 35 23 36 19Z"/>
+    </g>
+  </symbol>
+
+  <symbol id="glasses" viewBox="0 0 80 70">
+    <g id="coupe" fill="#f9f0e7" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" transform="rotate(-14 22 40)">
+      <path d="M4 20 C6 32 36 32 38 20"/>
+      <path d="M4 20 C10 16 32 16 38 20 C32 24 10 24 4 20Z"/>
+      <path d="M8 23.5 C16 26.5 28 26.5 34 23.5" fill="none" stroke-width=".9"/>
+      <path d="M21 30 V54" fill="none"/>
+      <path d="M12 56 C16 52 26 52 30 56 C26 59 16 59 12 56Z"/>
+      <path d="M21 40 C17 36 14 38 16 41 C18 43 20 41 21 40 C22 41 24 43 26 41 C28 38 25 36 21 40Z M20 41 L17 47 M22 41 L25 47" stroke-width="1"/>
+    </g>
+    <use href="#coupe" transform="translate(80 0) scale(-1 1)"/>
+    <g fill="#f9f0e7" stroke="currentColor" stroke-width="1.1" stroke-linecap="round">
+      <path d="M40 11 C38 7 40 2 40 2 C40 2 42 7 40 11Z"/>
+      <circle cx="33" cy="7" r="1.2"/><circle cx="47" cy="5" r="1.4"/><path d="M30 2 l-2 -2 M50 1 l2 -2" fill="none"/>
+    </g>
+  </symbol>
+
+  <symbol id="disco" viewBox="0 0 50 66">
+    <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.3">
+      <path d="M25 0 V9"/>
+      <path d="M21 9 h8 v5 h-8z" fill="#f9f0e7"/>
+      <circle cx="25" cy="38" r="22" fill="#f9f0e7" stroke-width="1.8"/>
+      <path d="M7 27 C17 31 33 31 43 27 M3.5 38 C15 42 35 42 46.5 38 M6 49 C16 52.5 34 52.5 44 49 M12 20 C19 22 31 22 38 20"/>
+      <path d="M25 16 V60 M15 18.5 C10 30 10 48 16 57.5 M35 18.5 C40 30 40 48 34 57.5 M8 25 C4 35 5 46 9 53 M42 25 C46 35 45 46 41 53"/>
+    </g>
+    <g fill="currentColor">
+      <path d="M25 30.5 L35 29.8 L36 39.6 L25 40Z"/><path d="M10.5 40 L15 40.4 L15.6 50.4 L9.2 49.4Z"/>
+      <path d="M36 40.6 L44 39.6 L42.5 49.4 L35.2 51Z"/><path d="M16 21 L25 21.5 L25 29.8 L15 29Z"/><path d="M25 51.5 L34 51 L33 56.5 L25 59Z"/>
+    </g>
+  </symbol>
+
+  <symbol id="cake" viewBox="0 0 64 74">
+    <g fill="#f9f0e7" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M5 67 C20 69 44 69 59 67" fill="none"/>
+      <path d="M12 42 C24 40 40 40 52 42 L52 64 C40 66 24 66 12 64Z"/>
+      <path d="M18 26 C27 24 37 24 46 26 L46 42 C37 43 27 43 18 42Z"/>
+      <path d="M24 13 C29 12 35 12 40 13 L40 26 C35 27 29 27 24 26Z"/>
+      <path d="M12 47 q5 5 10 0 q5 5 10 0 q5 5 10 0 q5 5 10 0 M18 31 q4.7 4 9.3 0 q4.7 4 9.3 0 q4.7 4 9.3 0" fill="none" stroke-width="1"/>
+    </g>
+    <use href="#daisy" x="26" y="2" width="12" height="12"/>
+    <g fill="currentColor"><circle cx="22" cy="52" r="1"/><circle cx="32" cy="52" r="1"/><circle cx="42" cy="52" r="1"/><circle cx="27" cy="35" r="1"/><circle cx="37" cy="35" r="1"/></g>
+  </symbol>
+
+  <symbol id="rings" viewBox="0 0 56 44">
+    <g fill="none" stroke="currentColor" stroke-width="1.8">
+      <circle cx="21" cy="28" r="13"/><circle cx="35" cy="28" r="13"/>
+      <path d="M16.5 9.5 L21 4 L25.5 9.5 L21 15Z" fill="#f9f0e7" stroke-width="1.2" stroke-linejoin="round"/>
+    </g>
+    <use href="#sparkle" x="40" y="0" width="12" height="12"/>
+  </symbol>
+
+  <symbol id="envelope" viewBox="0 0 60 46">
+    <g fill="#f9f0e7" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M4 8 L56 6 L57 41 L3 42Z"/>
+      <path d="M4 8 L30 27 L56 6" fill="none"/>
+      <path d="M3 42 L24 23 M57 41 L36 22" fill="none" stroke-width="1.1"/>
+    </g>
+    <path d="M30 31 C26 27 22 30 26 34 L30 37 L34 34 C38 30 34 27 30 31Z" fill="currentColor"/>
+  </symbol>
+
+  <symbol id="gift" viewBox="0 0 50 50">
+    <g fill="#f9f0e7" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M8 22 H42 V47 H8Z"/><path d="M5 14 H45 V22 H5Z"/><path d="M25 14 V47" fill="none"/>
+      <path d="M25 14 C18 4 10 6 13 11 C15 14 22 14 25 14 C28 14 35 14 37 11 C40 6 32 4 25 14Z"/>
+    </g>
+  </symbol>
+
+  <!-- Kucing Deddy: belang hitam-putih, dasi kupu-kupu -->
+  <symbol id="cat-groom" viewBox="0 0 140 160">
+    <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
+      <path d="M46 74 C34 92 30 114 34 134 C36 144 42 150 50 152 L94 152 C104 150 110 142 112 132 C116 112 110 90 98 74 Z" fill="#f9f0e7"/>
+      <path d="M95 96 C104 98 109 110 106 122 C101 128 92 122 91 111 C90 104 91 98 95 96Z" fill="currentColor" stroke="none"/>
+      <path d="M40 120 C46 118 50 124 47 130 C43 134 37 130 37 125Z" fill="currentColor" stroke="none"/>
+      <path d="M62 97 l3 4 l3 -4 l3 4 l3 -4 l3 4" stroke-width="1.1"/>
+      <path d="M58 104 C58 122 57 138 55 151 M84 104 C84 122 85 138 87 151" stroke-width="1.7"/>
+      <path d="M46 152 C46 146 56 145 58 151 M83 151 C84 145 94 146 95 152" stroke-width="1.6"/>
+      <path d="M50 152 v-2.5 M54 152 v-2.5 M88 152 v-2.5 M92 152 v-2.5" stroke-width="1"/>
+      <path d="M110 140 C130 146 140 128 132 112 C128 104 120 106 122 114" stroke-width="7"/>
+      <path d="M40 42 C38 30 40 18 45 9 C51 15 56 21 60 25 C67 22 77 22 84 25 C89 20 95 14 101 9 C106 19 107 31 104 42 C110 50 111 62 103 70 C95 78 83 80 72 80 C60 80 47 78 40 70 C33 62 33 50 40 42Z" fill="#f9f0e7" stroke-width="2.2"/>
+      <path d="M40 42 C38 30 40 18 45 9 C51 15 56 21 60 25 C63 31 62 38 57 41 C51 44 45 44 40 42Z" fill="currentColor" stroke="none"/>
+      <path d="M48 16 C50 22 52 26 55 28" stroke="#f9f0e7" stroke-width="1.3"/>
+      <path d="M98 16 C96 22 93 26 90 28" stroke-width="1.3"/>
+      <path d="M37 59 l-6 1 l5 3 M107 59 l6 1 l-5 3" stroke-width="1.3"/>
+      <path d="M54 53 q5 4 10 0 M80 53 q5 4 10 0" stroke-width="1.8"/>
+      <path d="M70 59 h5 l-2.5 3z" fill="currentColor" stroke-width="1"/>
+      <path d="M72.5 62 q-3 4 -7 2 M72.5 62 q3 4 7 2" stroke-width="1.3"/>
+      <path d="M45 63 l-15 -2 M45 67 l-14 3 M100 63 l15 -2 M100 67 l14 3" stroke-width=".9"/>
+      <path d="M72 85 L60 79 L60 91 Z M72 85 L84 79 L84 91 Z" fill="currentColor" stroke-width="1.2"/>
+      <circle cx="72" cy="85" r="3" fill="currentColor"/>
+    </g>
+    <use href="#bud" x="88" y="94" width="10" height="15"/>
+  </symbol>
+
+  <!-- Kucing Lala: putih berbulu, kerudung & mahkota bunga -->
+  <symbol id="cat-bride" viewBox="0 0 140 160">
+    <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
+      <path d="M52 20 C30 32 12 78 10 126 C10 138 12 146 16 152 Q22 147 28 152 Q34 147 40 152 L104 152 Q110 147 116 152 Q122 147 128 152 C130 138 128 118 124 98 C118 66 106 36 90 20" fill="#f9f0e7" stroke-width="1.2"/>
+      <path d="M30 58 C20 86 18 118 22 146 M40 52 C32 80 30 110 32 140 M116 66 C122 94 124 120 122 146" stroke-width=".8" stroke-dasharray="2 4"/>
+      <path d="M46 74 C34 92 30 114 34 134 C36 144 42 150 50 152 L94 152 C104 150 110 142 112 132 C116 112 110 90 98 74 Z" fill="#f9f0e7"/>
+      <path d="M58 104 C58 122 57 138 55 151 M84 104 C84 122 85 138 87 151" stroke-width="1.7"/>
+      <path d="M46 152 C46 146 56 145 58 151 M83 151 C84 145 94 146 95 152" stroke-width="1.6"/>
+      <path d="M36 112 l-4 4 l5 1 M108 108 l4 4 l-5 1 M60 96 l3 3 l3 -3 l3 3 l3 -3 l3 3 l3 -3" stroke-width="1.1"/>
+      <path d="M108 136 C122 144 136 136 136 120 C136 110 128 104 122 110 C128 112 130 122 124 130 C120 134 114 134 110 130Z" fill="#f9f0e7" stroke-width="1.8"/>
+      <path d="M128 116 l3 -2 M130 124 l3 0" stroke-width="1"/>
+      <path d="M40 42 C38 30 40 18 45 9 C51 15 56 21 60 25 C67 22 77 22 84 25 C89 20 95 14 101 9 C106 19 107 31 104 42 C110 50 111 62 103 70 C95 78 83 80 72 80 C60 80 47 78 40 70 C33 62 33 50 40 42Z" fill="#f9f0e7" stroke-width="2.2"/>
+      <path d="M48 16 C50 22 52 26 55 28 M98 16 C96 22 93 26 90 28" stroke-width="1.3"/>
+      <path d="M37 56 l-7 0 l5 3 l-6 2 l6 2 M107 56 l7 0 l-5 3 l6 2 l-6 2" stroke-width="1.2"/>
+      <path d="M54 53 q5 4 10 0 M80 53 q5 4 10 0" stroke-width="1.8"/>
+      <path d="M55 54 l-2.5 2 M80.5 54 l-2.5 2 M65 53.5 l2 1.6 M90 53.5 l2 1.6" stroke-width="1"/>
+      <path d="M70 59 h5 l-2.5 3z" fill="currentColor" stroke-width="1"/>
+      <path d="M72.5 62 q-3 4 -7 2 M72.5 62 q3 4 7 2" stroke-width="1.3"/>
+      <path d="M45 63 l-15 -2 M45 67 l-14 3 M100 63 l15 -2 M100 67 l14 3" stroke-width=".9"/>
+    </g>
+    <use href="#breath" x="44" y="8" width="20" height="20"/>
+    <use href="#daisy" x="54" y="14" width="14" height="14"/>
+    <use href="#rose" x="64" y="10" width="17" height="16"/>
+    <use href="#daisy" x="78" y="14" width="14" height="14"/>
+    <use href="#breath" x="82" y="8" width="18" height="18"/>
+    <use href="#bow" x="58" y="76" width="30" height="21"/>
+  </symbol>
+
+  <!-- Kucing menari (pita di leher) -->
+  <symbol id="cat-dance" viewBox="0 0 124 180">
+    <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8">
+      <path d="M74 118 C94 122 102 108 96 96 C92 88 84 92 87 99"/>
+      <path d="M50 46 C40 50 26 44 14 30 C10 26 5 31 9 35 C20 46 34 58 44 64 C42 84 42 104 46 118 C44 134 40 150 33 163 C30 169 38 172 43 168 C48 154 53 140 58 128 C62 140 68 154 73 165 C76 171 85 170 82 163 C78 148 75 130 76 116 C80 102 80 86 78 68 C88 70 100 74 112 76 C118 76 118 68 112 66 C100 60 84 52 72 46 Z" fill="#f9f0e7"/>
+      <path d="M44 34 C42 24 44 16 47 9 L56 17 C60 16 64 16 68 17 L77 9 C80 16 80 25 78 34 C78 44 70 50 61 50 C52 50 44 44 44 34Z" fill="#f9f0e7"/>
+      <path d="M51 32 q3 2.4 6 0 M65 32 q3 2.4 6 0" stroke-width="1.4"/>
+      <path d="M61 37.5 q-2 2 -4 1 M61 37.5 q2 2 4 1" stroke-width="1.1"/>
+      <path d="M61 52 C56 47 51 49 54 53 C56 55 59 54 61 52 C63 54 66 55 68 53 C71 49 66 47 61 52Z M60 53 L57 60 M62 53 L65 60" stroke-width="1.2"/>
+    </g>
+  </symbol>
+
+  <!-- Pembatas: pita & daisy -->
+  <symbol id="div-ribbon" viewBox="0 0 300 70">
+    <g fill="none" stroke-linecap="round">
+      <path d="M8 46 C52 14 96 64 150 36 C204 8 248 60 292 28" stroke="currentColor" stroke-width="5.5"/>
+      <path d="M8 46 C52 14 96 64 150 36 C204 8 248 60 292 28" stroke="#f9f0e7" stroke-width="2.6"/>
+      <path d="M62 33 C66 24 74 18 84 13 M70 24 C64 17 58 14 52 13 M232 44 C228 52 220 58 210 60 M226 50 C234 56 242 59 250 59" stroke="currentColor" stroke-width="1.1"/>
+    </g>
+    <use href="#leaf" x="56" y="20" width="20" height="9" transform="rotate(-40 66 24)"/>
+    <use href="#leaf" x="222" y="50" width="20" height="9" transform="rotate(30 232 54)"/>
+    <use href="#daisy" x="77" y="5" width="15" height="15"/>
+    <use href="#daisy" x="45" y="6" width="14" height="14"/>
+    <use href="#daisy" x="202" y="52" width="15" height="15"/>
+    <use href="#daisy" x="243" y="52" width="14" height="14"/>
+    <use href="#breath" x="88" y="16" width="20" height="20"/>
+    <use href="#breath" x="188" y="36" width="20" height="20"/>
+    <use href="#bow" x="124" y="16" width="52" height="36"/>
+  </symbol>
+
+  <!-- Pembatas: mawar & pita -->
+  <symbol id="div-roses" viewBox="0 0 320 90">
+    <g fill="none" stroke-linecap="round">
+      <path d="M14 54 C80 48 240 48 306 54" stroke="currentColor" stroke-width="5"/>
+      <path d="M14 54 C80 48 240 48 306 54" stroke="#f9f0e7" stroke-width="2.4"/>
+    </g>
+    <use href="#bow" x="30" y="36" width="44" height="31"/>
+    <use href="#bow" x="246" y="36" width="44" height="31"/>
+    <use href="#breath" x="96" y="22" width="32" height="32"/>
+    <use href="#breath" x="194" y="30" width="32" height="32"/>
+    <use href="#leaf" x="104" y="50" width="30" height="14" transform="rotate(160 119 57)"/>
+    <use href="#leaf" x="184" y="56" width="30" height="14" transform="rotate(15 199 63)"/>
+    <use href="#leaf" x="118" y="64" width="26" height="12" transform="rotate(120 131 70)"/>
+    <use href="#leaf" x="182" y="22" width="26" height="12" transform="rotate(-35 195 28)"/>
+    <use href="#rose" x="116" y="30" width="48" height="45"/>
+    <use href="#rose" x="150" y="16" width="56" height="52"/>
+  </symbol>
+</defs>
+</svg>
+
+<!-- ================= Sampul ================= -->
+<div id="cover" role="dialog" aria-modal="true" aria-labelledby="cover-names">
+  <svg class="float-spark" style="left:12%;top:14%" viewBox="0 0 20 20" aria-hidden="true"><use href="#sparkle"/></svg>
+  <svg class="float-spark" style="right:14%;top:9%;animation-delay:-1s" viewBox="0 0 20 20" aria-hidden="true"><use href="#sparkle"/></svg>
+  <svg class="float-spark" style="left:8%;bottom:18%;animation-delay:-2s;width:12px" viewBox="0 0 20 20" aria-hidden="true"><use href="#sparkle"/></svg>
+  <svg class="float-spark" style="right:10%;bottom:26%;animation-delay:-.5s" viewBox="0 0 20 20" aria-hidden="true"><use href="#sparkle"/></svg>
+
+  <div class="cover-inner">
+    <div class="eyebrow">the wedding of</div>
+    <svg class="ill crest" viewBox="0 0 360 340" aria-hidden="true">
+      <g>
+        <!-- disco & bunga kiri -->
+        <use href="#disco" x="30" y="2" width="34" height="45"/>
+        <g transform="translate(-30 6)">
+        <path d="M104 248 C94 210 92 170 96 128" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M100 160 C88 150 82 138 82 124" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+        <use href="#leaf" x="82" y="176" width="26" height="12" transform="rotate(-150 95 182)"/>
+        <use href="#leaf" x="102" y="128" width="24" height="11" transform="rotate(-50 114 134)"/>
+        <use href="#leaf" x="86" y="214" width="22" height="10" transform="rotate(-160 97 219)"/>
+        <use href="#breath" x="66" y="96" width="34" height="34"/>
+        <use href="#rose" x="62" y="98" width="40" height="37"/>
+        </g>
+        <!-- gelas & daisy kanan -->
+        <use href="#glasses" x="238" y="20" width="70" height="61"/>
+        <g transform="translate(28 0)">
+        <path d="M258 252 C270 212 268 172 258 132" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+        <path d="M264 176 C272 168 278 160 280 150 M262 206 C270 200 276 196 282 194" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/>
+        <use href="#leaf" x="262" y="214" width="22" height="10" transform="rotate(-20 273 219)"/>
+        <use href="#leaf" x="244" y="184" width="20" height="9" transform="rotate(200 254 188)"/>
+        <use href="#daisy" x="248" y="118" width="20" height="20"/>
+        <use href="#daisy" x="270" y="138" width="18" height="18"/>
+        <use href="#daisy" x="273" y="184" width="17" height="17"/>
+        <use href="#breath" x="262" y="150" width="26" height="26"/>
+        </g>
+        <use href="#sparkle" x="316" y="72" width="16" height="16"/>
+        <use href="#sparkle" x="20" y="150" width="14" height="14"/>
+        <use href="#sparkle" x="296" y="104" width="10" height="10"/>
+      </g>
+      <!-- monogram D S (gambar aset/monogram.png) -->
+      <image class="crest-mono" href="aset/monogram.png" x="68" y="-42" width="224" height="398"/>
+      <g>
+        <!-- kucing -->
+        <use href="#cat-groom" x="30" y="180" width="122" height="139"/>
+        <use href="#cat-bride" x="208" y="180" width="122" height="139"/>
+        <!-- pita tanggal -->
+        <path d="M118 300 L98 304 L107 314 L96 326 L117 324Z M242 300 L262 304 L253 314 L264 326 L243 324Z" fill="#f9f0e7" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+        <path d="M118 298 C150 306 210 306 242 298 L244 322 C210 330 150 330 116 322 Z" fill="#f9f0e7" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+        <text id="crest-date" x="180" y="320" text-anchor="middle" font-size="12.5" class="crest-date"></text>
+      </g>
+    </svg>
+    <h1 class="cover-names script" id="cover-names"></h1>
+    <div class="guest">
+      <small>Kepada Yth. Bapak/Ibu/Saudara/i</small>
+      <div class="guest-name" id="guest-name">Tamu Undangan</div>
+      <div class="note">mohon maaf bila ada kesalahan penulisan nama &amp; gelar</div>
+    </div>
+    <button class="btn solid" id="open-btn">
+      buka undangan
+    </button>
+  </div>
+</div>
+
+<!-- ================= Isi ================= -->
+<main id="main" aria-hidden="true">
+
+  <section id="hero">
+    <div class="reveal">
+      <img class="hero-arch" src="aset/monogram.png" alt="">
+      <div class="eyebrow">bismillah, kami</div>
+      <h2 class="lettering hand">menikah!
+        <svg class="ill bow" viewBox="0 0 80 56" aria-hidden="true"><use href="#bow"/></svg>
+      </h2>
+      <div class="hero-names script" id="hero-names"></div>
+      <div class="bigdate">
+        <svg class="ill disco" viewBox="0 0 50 66" aria-hidden="true"><use href="#disco"/></svg>
+        <span id="hero-month"></span><b id="hero-dd"></b><span id="hero-yy"></span>
+        <svg class="ill disco2" viewBox="0 0 80 70" aria-hidden="true"><use href="#glasses"/></svg>
+      </div>
+      <div class="hero-day" id="hero-day"></div>
+
+      <div class="wavy" id="cd-box">
+        <svg class="ill cbow a" viewBox="0 0 80 56" aria-hidden="true"><use href="#bow"/></svg>
+        <svg class="ill cbow b" viewBox="0 0 80 56" aria-hidden="true"><use href="#bow"/></svg>
+        <svg class="ill cbow c" viewBox="0 0 80 56" aria-hidden="true"><use href="#bow"/></svg>
+        <svg class="ill cbow d" viewBox="0 0 80 56" aria-hidden="true"><use href="#bow"/></svg>
+        <div class="cd-title">sampai jumpa dalam…</div>
+        <div id="countdown"></div>
+      </div>
+      <a class="btn" id="hero-cal" target="_blank" rel="noopener">simpan ke kalender</a>
+    </div>
+    <svg class="ill divider" viewBox="0 0 300 70" aria-hidden="true"><use href="#div-ribbon"/></svg>
+  </section>
+
+  <section id="salam">
+    <div class="reveal">
+      <p class="quote" id="quote"></p>
+      <p class="quote-src" id="quote-src"></p>
+      <p class="salam" id="salam-open"></p>
+      <p class="salam-text">Dengan memohon rahmat dan ridho Allah SWT, kami bermaksud mengundang <b id="guest-inline">Bapak/Ibu/Saudara/i</b> untuk hadir di hari bahagia kami.</p>
+    </div>
+  </section>
+
+  <section id="mempelai">
+    <div class="reveal">
+      <div class="head"><span class="kick">bride &amp; groom</span><h2 class="hand">mempelai</h2>
+        <svg class="s1 ill" viewBox="0 0 20 20" aria-hidden="true"><use href="#sparkle"/></svg>
+        <svg class="s2 ill" viewBox="0 0 20 20" aria-hidden="true"><use href="#sparkle"/></svg></div>
+    </div>
+    <div class="couple" id="couple"></div>
+    <svg class="ill divider" viewBox="0 0 320 90" aria-hidden="true"><use href="#div-roses"/></svg>
+  </section>
+
+  <section id="acara">
+    <div class="reveal">
+      <div class="head"><span class="kick">save the date</span><h2 class="hand">rangkaian acara</h2>
+        <svg class="s1 ill" viewBox="0 0 20 20" aria-hidden="true"><use href="#sparkle"/></svg></div>
+      <p class="sub">Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir.</p>
+    </div>
+    <div class="events" id="events"></div>
+  </section>
+
+  <section id="dresscode">
+    <div class="reveal">
+      <div class="head"><span class="kick">what to wear</span><h2 class="hand">dress code</h2>
+        <svg class="s1 ill" viewBox="0 0 20 20" aria-hidden="true"><use href="#sparkle"/></svg></div>
+      <p class="sub" id="dc-text"></p>
+      <div class="swatches" id="swatches"></div>
+    </div>
+  </section>
+
+  <section id="galeri">
+    <div class="reveal">
+      <div class="head"><span class="kick">our moments</span><h2 class="hand">galeri</h2>
+        <svg class="s1 ill" viewBox="0 0 20 20" aria-hidden="true"><use href="#sparkle"/></svg></div>
+    </div>
+    <div class="gallery reveal" id="gallery"></div>
+    <p class="ph-note" id="ph-note" hidden>Ilustrasi di atas hanya contoh — ganti dengan foto kalian di bagian <code>galeri</code>.</p>
+    <svg class="ill divider" viewBox="0 0 300 70" aria-hidden="true"><use href="#div-ribbon"/></svg>
+  </section>
+
+  <section id="rsvp">
+    <div class="reveal">
+      <div class="head"><span class="kick">kindly reply</span><h2 class="hand">kabar kehadiran</h2>
+        <svg class="s1 ill" viewBox="0 0 20 20" aria-hidden="true"><use href="#sparkle"/></svg></div>
+      <p class="sub">Kehadiran dan doa restu Anda adalah hadiah terindah bagi kami.</p>
+    </div>
+    <form class="rsvp reveal" id="rsvp-form" novalidate>
+      <label class="field"><span>nama</span>
+        <input name="nama" id="f-nama" maxlength="80" autocomplete="name" required placeholder="nama Anda">
+      </label>
+      <div class="field" role="radiogroup" aria-label="Kehadiran">
+        <span>apakah Anda akan hadir?</span>
+        <div class="radios">
+          <label><input type="radio" name="kehadiran" value="Hadir" checked><i></i>ya, saya akan hadir</label>
+          <label><input type="radio" name="kehadiran" value="Tidak Hadir"><i></i>maaf, tidak bisa hadir</label>
+          <label><input type="radio" name="kehadiran" value="Masih Ragu"><i></i>masih ragu</label>
+        </div>
+      </div>
+      <label class="field" id="jumlah-wrap"><span>jumlah tamu</span>
+        <select name="jumlah">
+          <option value="1">1 orang</option><option value="2" selected>2 orang</option>
+          <option value="3">3 orang</option><option value="4">4 orang</option>
+        </select>
+      </label>
+      <label class="field"><span>ucapan &amp; doa</span>
+        <textarea name="ucapan" maxlength="500" required placeholder="tulis ucapan dan doa untuk kami…"></textarea>
+      </label>
+      <p class="form-note" id="demo-note" hidden>Mode contoh: ucapan baru tersimpan di perangkat ini saja. Hubungkan Google Sheets (lihat README) agar semua tamu bisa saling melihat ucapan.</p>
+      <button class="btn solid" type="submit" id="rsvp-btn">kirim ucapan</button>
+    </form>
+    <div class="stats" id="stats"></div>
+    <div class="wishes" id="wishes"><div class="empty">memuat ucapan…</div></div>
+  </section>
+
+  <section id="amplop">
+    <div class="reveal">
+      <div class="head"><span class="kick">wedding gift</span><h2 class="hand">amplop digital</h2>
+        <svg class="s1 ill" viewBox="0 0 20 20" aria-hidden="true"><use href="#sparkle"/></svg></div>
+      <p class="sub">Doa restu Anda sudah lebih dari cukup. Namun jika ingin memberikan tanda kasih, dapat melalui:</p>
+    </div>
+    <div class="tabs reveal" role="tablist">
+      <button role="tab" aria-selected="true" aria-controls="tab-mempelai" id="t-mempelai">mempelai</button>
+      <button role="tab" aria-selected="false" aria-controls="tab-ortu" id="t-ortu">orang tua</button>
+    </div>
+    <div id="tab-mempelai" role="tabpanel" aria-labelledby="t-mempelai" class="acc-list"></div>
+    <div id="tab-ortu" role="tabpanel" aria-labelledby="t-ortu" class="acc-list" hidden></div>
+    <div class="gift sk reveal" id="gift"></div>
+  </section>
+
+  <section id="penutup">
+    <div class="reveal">
+      <svg class="ill dance" viewBox="0 0 360 320" aria-hidden="true">
+        <g>
+          <use href="#burst" x="148" y="128" width="64" height="64"/>
+          <g class="d"><use href="#cat-dance" x="34" y="58" width="84" height="122" transform="rotate(-22 76 119)"/></g>
+          <g class="d"><use href="#cat-dance" x="134" y="4" width="84" height="122" transform="rotate(6 176 65)"/></g>
+          <g class="d"><use href="#cat-dance" x="240" y="44" width="84" height="122" transform="rotate(26 282 105)"/></g>
+          <g class="d"><use href="#cat-dance" x="226" y="178" width="84" height="122" transform="rotate(-14 268 239)"/></g>
+          <g class="d"><use href="#cat-dance" x="64" y="186" width="84" height="122" transform="rotate(16 106 247)"/></g>
+          <use href="#sparkle" x="20" y="20" width="14" height="14"/>
+          <use href="#sparkle" x="326" y="200" width="12" height="12"/>
+        </g>
+      </svg>
+      <p class="sub" style="margin-top:16px">Atas kehadiran dan doa restu Bapak/Ibu/Saudara/i, kami ucapkan terima kasih.</p>
+      <p class="salam" id="salam-close"></p>
+      <p style="color:var(--muted);font-size:.9rem;margin-top:14px">kami yang berbahagia,</p>
+      <div class="names script" id="closing-names"></div>
+      <p style="color:var(--muted);font-size:.88rem;margin-top:6px">beserta keluarga besar</p>
+    </div>
+    <svg class="ill divider" viewBox="0 0 320 90" aria-hidden="true"><use href="#div-roses"/></svg>
+  </section>
+  <footer>dibuat dengan cinta &amp; sedikit bulu kucing</footer>
+</main>
+
+<button id="music" class="paused" aria-label="Putar / jeda musik">
+  <svg class="ill" viewBox="0 0 50 66" aria-hidden="true">
+    <use href="#disco"/>
+    <path class="slash" d="M4 14 L46 62" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+  </svg>
+</button>
+<audio id="audio" loop preload="none"></audio>
+
+<dialog id="lightbox" aria-label="Foto">
+  <div class="lb-wrap"><img id="lb-img" alt=""></div>
+  <button class="lb-btn lb-close" aria-label="Tutup">×</button>
+  <button class="lb-btn lb-prev" aria-label="Sebelumnya">‹</button>
+  <button class="lb-btn lb-next" aria-label="Berikutnya">›</button>
+</dialog>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<style>
+  .mono{font-family:var(--script);fill:var(--ink)}
+  .crest-date{font-family:var(--sans);fill:var(--ink);letter-spacing:2px}
+</style>
+
+<script>
+(() => {
+  const C = CONFIG;
+  const $ = (s, r = document) => r.querySelector(s);
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+  const tz = C.zonaWaktu;
+  const fmt = (iso, o) => new Intl.DateTimeFormat("id-ID", { timeZone: tz, ...o }).format(new Date(iso));
+  const fmtTanggal = iso => fmt(iso, { weekday:"long", day:"numeric", month:"long", year:"numeric" });
+  const fmtJam = iso => fmt(iso, { hour:"2-digit", minute:"2-digit" });
+  const pasangan = `${C.pria.panggilan} & ${C.wanita.panggilan}`;
+  const namesHTML = `${esc(C.pria.panggilan)} &amp; ${esc(C.wanita.panggilan)}`;
+  const VB = { "cat-groom":"0 0 140 160", "cat-bride":"0 0 140 160", "cat-dance":"0 0 124 180", rose:"0 0 60 56",
+    glasses:"0 0 80 70", cake:"0 0 64 74", disco:"0 0 50 66", rings:"0 0 56 44", envelope:"0 0 60 46", gift:"0 0 50 50" };
+  const doodle = (id, cls = "") => `<svg class="ill ${cls}" viewBox="${VB[id]}" aria-hidden="true"><use href="#${id}"/></svg>`;
+
+  function toast(msg){
+    const t = $("#toast"); t.textContent = msg; t.classList.add("show");
+    clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove("show"), 2200);
+  }
+  async function copy(text, msg){
+    try { await navigator.clipboard.writeText(text); }
+    catch {
+      const ta = document.createElement("textarea"); ta.value = text; document.body.appendChild(ta);
+      ta.select(); try { document.execCommand("copy"); } catch {} ta.remove();
+    }
+    toast(msg);
+  }
+  const gcal = ev => {
+    const f = d => new Date(d).toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
+    return "https://calendar.google.com/calendar/render?action=TEMPLATE"
+      + "&text=" + encodeURIComponent(`${ev.judul} ${pasangan}`)
+      + "&dates=" + f(ev.mulai) + "/" + f(ev.selesai)
+      + "&location=" + encodeURIComponent(`${ev.tempat}, ${ev.alamat}`);
+  };
+
+  /* ---------- Nama tamu dari link ---------- */
+  const params = new URLSearchParams(location.search);
+  const tamu = (params.get("to") || params.get("kepada") || "").trim().slice(0, 80);
+  if (tamu) {
+    $("#guest-name").textContent = tamu;
+    $("#guest-inline").textContent = tamu;
+    $("#f-nama").value = tamu;
+    document.title = `Undangan untuk ${tamu} — ${pasangan}`;
+  } else document.title = `Undangan Pernikahan ${pasangan}`;
+
+  /* ---------- Teks utama ---------- */
+  const utama = C.acara[0];
+  $("#cover-names").innerHTML = namesHTML;
+  $("#hero-names").innerHTML = namesHTML;
+  $("#closing-names").innerHTML = namesHTML;
+  $("#crest-date").textContent = fmt(utama.mulai, { day:"2-digit", month:"2-digit", year:"2-digit" }).replace(/\//g, " · ");
+  $("#hero-month").textContent = fmt(utama.mulai, { month:"long" }).toLowerCase();
+  $("#hero-dd").textContent = fmt(utama.mulai, { day:"numeric" });
+  $("#hero-yy").textContent = fmt(utama.mulai, { year:"numeric" });
+  $("#hero-day").textContent = fmtTanggal(utama.mulai);
+  $("#hero-cal").href = gcal(utama);
+  $("#quote").textContent = `“${C.kutipan.teks}”`;
+  $("#quote-src").textContent = C.kutipan.sumber;
+  $("#salam-open").textContent = C.salamPembuka;
+  $("#salam-close").textContent = C.salamPenutup;
+
+  /* ---------- Bingkai bergelombang (hitung mundur) ---------- */
+  function wavyPath(w, h, a = 3, step = 16){
+    const m = 4;
+    const edge = (x1, y1, x2, y2) => {
+      const len = Math.hypot(x2 - x1, y2 - y1), n = Math.max(2, Math.round(len / step));
+      const dx = (x2 - x1) / n, dy = (y2 - y1) / n, ux = -dy / (len / n), uy = dx / (len / n);
+      let s = "";
+      for (let i = 1; i <= n; i++) {
+        const k = i % 2 ? a : -a;
+        s += ` Q${(x1 + dx*(i-.5) + ux*k).toFixed(1)} ${(y1 + dy*(i-.5) + uy*k).toFixed(1)} ${(x1 + dx*i).toFixed(1)} ${(y1 + dy*i).toFixed(1)}`;
+      }
+      return s;
+    };
+    return `M${m} ${m}` + edge(m, m, w-m, m) + edge(w-m, m, w-m, h-m) + edge(w-m, h-m, m, h-m) + edge(m, h-m, m, m) + "Z";
+  }
+  document.querySelectorAll(".wavy").forEach(box => {
+    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.setAttribute("class", "frame"); svg.setAttribute("aria-hidden", "true");
+    box.prepend(svg);
+    const draw = () => {
+      const w = box.offsetWidth, h = box.offsetHeight; if (!w) return;
+      svg.setAttribute("viewBox", `0 0 ${w} ${h}`);
+      svg.innerHTML = `<g filter="url(#ink)" fill="none" stroke="currentColor" stroke-linecap="round"><path d="${wavyPath(w, h)}" stroke-width="1.6"/><path d="${wavyPath(w, h, 2, 22).replace(/^M4 4/, "M9 9")}" stroke-width=".8" transform="translate(5 5) scale(${((w-10)/w).toFixed(4)} ${((h-10)/h).toFixed(4)})"/></g>`;
+    };
+    new ResizeObserver(draw).observe(box); draw();
+  });
+
+  /* ---------- Hitung mundur ---------- */
+  const target = new Date(utama.mulai).getTime();
+  const cdEl = $("#countdown");
+  function tick(){
+    const d = target - Date.now();
+    if (d <= 0) { cdEl.innerHTML = `<div class="cd-done">hari bahagia telah tiba!</div>`; return false; }
+    const v = [Math.floor(d/864e5), Math.floor(d/36e5)%24, Math.floor(d/6e4)%60, Math.floor(d/1e3)%60];
+    const l = ["hari","jam","menit","detik"];
+    cdEl.innerHTML = `<div class="countdown">${v.map((n,i)=>`<div class="cd"><b>${String(n).padStart(2,"0")}</b><span>${l[i]}</span></div>`).join("")}</div>`;
+    return true;
+  }
+  if (tick()) { const iv = setInterval(() => { if (!tick()) clearInterval(iv); }, 1000); }
+
+  /* ---------- Mempelai ---------- */
+  const igIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>`;
+  const frame = (flip) => `
+    <svg class="ill" viewBox="0 0 200 250" aria-hidden="true"><g>
+      <ellipse cx="100" cy="130" rx="86" ry="108" fill="none" stroke="currentColor" stroke-width="2"/>
+      <ellipse cx="100" cy="130" rx="80" ry="102" fill="none" stroke="currentColor" stroke-width=".9"/>
+      <g ${flip ? 'transform="translate(200 0) scale(-1 1)"' : ""}>
+        <path d="M150 238 C170 216 182 190 184 160" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+        <use href="#leaf" x="166" y="196" width="24" height="11" transform="rotate(-60 178 201)"/>
+        <use href="#breath" x="168" y="150" width="28" height="28"/>
+        <use href="#daisy" x="176" y="174" width="16" height="16"/>
+        <use href="#rose" x="134" y="206" width="44" height="41"/>
+        <use href="#leaf" x="112" y="226" width="26" height="12" transform="rotate(170 125 232)"/>
+      </g>
+      <use href="#bow" x="64" y="2" width="72" height="50"/>
+    </g></svg>`;
+  const person = (p, catId, flip) => `
+    <div class="person reveal">
+      <div class="portrait">
+        <div class="oval">${p.foto ? `<img src="${esc(p.foto)}" alt="Foto ${esc(p.panggilan)}" loading="lazy">` : doodle(catId)}</div>
+        ${frame(flip)}
+      </div>
+      <h3 class="script">${esc(p.panggilan)}</h3>
+      <div class="full">${esc(p.nama)}</div>
+      <p>${esc(p.keterangan)}<br>${esc(p.ayah)} &amp; ${esc(p.ibu)}</p>
+      ${p.instagram ? `<a class="ig sk" href="https://instagram.com/${encodeURIComponent(p.instagram)}" target="_blank" rel="noopener">${igIcon}@${esc(p.instagram)}</a>` : ""}
+    </div>`;
+  $("#couple").innerHTML = person(C.pria, "cat-groom", false) + `<div class="and script reveal">&amp;</div>` + person(C.wanita, "cat-bride", true);
+
+  /* ---------- Acara ---------- */
+  const IKON = { cincin:"rings", gelas:"glasses", kue:"cake", disko:"disco" };
+  $("#events").innerHTML = C.acara.map((ev, i) => `
+    <article class="event ${i % 2 ? "sk2" : "sk"} reveal">
+      <div class="icon">${doodle(IKON[ev.ikon] || "rings")}</div>
+      <h3 class="hand">${esc(ev.judul)}</h3>
+      <div class="when">${esc(fmtTanggal(ev.mulai))}<small>pukul ${esc(fmtJam(ev.mulai))} – ${esc(fmtJam(ev.selesai))} ${esc(C.labelZona)}</small></div>
+      <div class="place">${esc(ev.tempat)}</div>
+      <div class="addr">${esc(ev.alamat)}</div>
+      <div class="mapwrap"><iframe loading="lazy" title="Peta ${esc(ev.tempat)}" referrerpolicy="no-referrer-when-downgrade"
+        src="https://maps.google.com/maps?q=${encodeURIComponent(ev.tempat + ", " + ev.alamat)}&z=15&output=embed"></iframe></div>
+      <div class="actions">
+        <a class="btn" href="${esc(ev.maps)}" target="_blank" rel="noopener">lihat di peta</a>
+        <a class="btn" href="${gcal(ev)}" target="_blank" rel="noopener">simpan tanggal</a>
+      </div>
+    </article>`).join("");
+
+  /* ---------- Dress code ---------- */
+  const dc = C.dressCode;
+  if (dc && dc.warna && dc.warna.length) {
+    $("#dc-text").textContent = dc.teks || "";
+    $("#swatches").innerHTML = dc.warna.map(w => `<span style="background:${esc(w)}" title="${esc(w)}"></span>`).join("");
+  } else $("#dresscode").remove();
+
+  /* ---------- Galeri ---------- */
+  const gal = $("#gallery");
+  if (C.galeri.length) {
+    gal.innerHTML = C.galeri.map((src, i) => `<button class="polaroid" aria-label="Lihat foto ${i+1}"><div class="ph"><img src="${esc(src)}" alt="Foto ${i+1}" loading="lazy"></div></button>`).join("");
+    const lb = $("#lightbox"), img = $("#lb-img"); let cur = 0;
+    const show = i => { cur = (i + C.galeri.length) % C.galeri.length; img.src = C.galeri[cur]; img.alt = `Foto ${cur+1}`; };
+    gal.querySelectorAll("button").forEach((b, i) => b.addEventListener("click", () => { show(i); lb.showModal(); }));
+    $(".lb-close").onclick = () => lb.close();
+    $(".lb-prev").onclick = () => show(cur - 1);
+    $(".lb-next").onclick = () => show(cur + 1);
+    lb.addEventListener("click", e => { if (e.target === lb || e.target.classList.contains("lb-wrap")) lb.close(); });
+    lb.addEventListener("keydown", e => { if (e.key === "ArrowLeft") show(cur-1); if (e.key === "ArrowRight") show(cur+1); });
+  } else {
+    const ph = [["cat-groom","deddy"],["cat-bride","lala"],["glasses","cheers!"],["cake","manis"],["rose","mawar"],["disco","dansa"]];
+    gal.innerHTML = ph.map(([id, cap]) => `<figure class="polaroid"><div class="ph">${doodle(id)}</div><figcaption>${cap}</figcaption></figure>`).join("");
+    $("#ph-note").hidden = false;
+  }
+
+  /* ---------- Amplop ---------- */
+  const accHTML = (a, lbl) => `
+    <div class="acc sk reveal">
+      ${doodle("envelope")}
+      <div>
+        <div class="lbl">${esc(a.label || lbl)}</div>
+        <div class="bank">${esc(a.bank)}</div>
+        <div class="num">${esc(a.nomor)}</div>
+        <div class="holder">a.n. ${esc(a.atasNama)}</div>
+        <button class="btn" data-copy="${esc(a.nomor)}">salin nomor</button>
+      </div>
+    </div>`;
+  $("#tab-mempelai").innerHTML = C.amplop.mempelai.map(a => accHTML(a, "mempelai")).join("");
+  $("#tab-ortu").innerHTML = C.amplop.orangTua.map(a => accHTML(a, "orang tua")).join("");
+  document.addEventListener("click", e => {
+    const b = e.target.closest("[data-copy]");
+    if (b) copy(b.dataset.copy, b.dataset.msg || "nomor rekening disalin");
+  });
+  const tabs = [["#t-mempelai","#tab-mempelai"],["#t-ortu","#tab-ortu"]];
+  tabs.forEach(([t, p]) => $(t).addEventListener("click", () => {
+    tabs.forEach(([t2, p2]) => { $(t2).setAttribute("aria-selected", t2 === t); $(p2).hidden = t2 !== t; });
+    $(p).querySelectorAll(".reveal").forEach(el => el.classList.add("in"));
+  }));
+  const k = C.amplop.kado;
+  if (k && k.alamat) {
+    $("#gift").innerHTML = `${doodle("gift")}<h4>kirim kado</h4>
+      <p><b style="color:var(--ink-2);font-weight:500">${esc(k.penerima)}</b><br>${esc(k.alamat)}</p>
+      <button class="btn" data-copy="${esc(k.penerima + ", " + k.alamat)}" data-msg="alamat disalin">salin alamat</button>`;
+  } else $("#gift").remove();
+
+  /* ---------- RSVP & Ucapan ---------- */
+  const LS = "undangan-ucapan";
+  const endpoint = (C.rsvpEndpoint || "").trim();
+  if (!endpoint) $("#demo-note").hidden = false;
+  const ago = t => {
+    const s = (Date.now() - new Date(t).getTime()) / 1000;
+    if (!isFinite(s)) return "";
+    if (s < 60) return "baru saja";
+    if (s < 3600) return `${Math.floor(s/60)} menit lalu`;
+    if (s < 86400) return `${Math.floor(s/3600)} jam lalu`;
+    if (s < 2592000) return `${Math.floor(s/86400)} hari lalu`;
+    return new Intl.DateTimeFormat("id-ID", { day:"numeric", month:"short", year:"numeric" }).format(new Date(t));
+  };
+  const readLocal = () => { try { return JSON.parse(localStorage.getItem(LS)) || []; } catch { return []; } };
+  const writeLocal = arr => { try { localStorage.setItem(LS, JSON.stringify(arr)); } catch {} };
+  const sample = [{ waktu: new Date(Date.now() - 36e5*5).toISOString(), nama: "Contoh: Sahabat Kampus", kehadiran: "Hadir",
+    ucapan: "Selamat menempuh hidup baru, Deddy & Lala! Semoga jadi keluarga yang sakinah, mawaddah, warahmah." }];
+
+  function renderWishes(list){
+    const box = $("#wishes");
+    const hadir = list.filter(w => w.kehadiran === "Hadir").length;
+    const tidak = list.filter(w => w.kehadiran === "Tidak Hadir").length;
+    $("#stats").innerHTML = `<span><b>${list.length}</b>ucapan</span><span><b>${hadir}</b>hadir</span><span><b>${tidak}</b>berhalangan</span>`;
+    if (!list.length) { box.innerHTML = `<div class="empty">Belum ada ucapan. Jadilah yang pertama!</div>`; return; }
+    box.innerHTML = list.map(w => `
+      <div class="wish sk"><div class="top"><span class="nm">${esc(w.nama || "Tamu")}</span><span class="bd">${esc(w.kehadiran || "")}</span></div>
+      <p>${esc(w.ucapan)}</p><time>${esc(ago(w.waktu))}</time></div>`).join("");
+  }
+  async function loadWishes(){
+    if (!endpoint) { renderWishes([...readLocal(), ...sample]); return; }
+    try {
+      const r = await fetch(endpoint, { cache: "no-store" });
+      const data = await r.json();
+      renderWishes(Array.isArray(data) ? data : []);
+    } catch { $("#wishes").innerHTML = `<div class="empty">Ucapan belum bisa dimuat. Coba muat ulang halaman.</div>`; }
+  }
+  loadWishes();
+
+  const form = $("#rsvp-form");
+  form.addEventListener("change", () => {
+    $("#jumlah-wrap").style.display = form.kehadiran.value === "Tidak Hadir" ? "none" : "";
+  });
+  form.addEventListener("submit", async e => {
+    e.preventDefault();
+    const data = {
+      nama: form.nama.value.trim(), kehadiran: form.kehadiran.value,
+      jumlah: form.kehadiran.value === "Tidak Hadir" ? 0 : Number(form.jumlah.value),
+      ucapan: form.ucapan.value.trim(), waktu: new Date().toISOString()
+    };
+    if (!data.nama) { form.nama.focus(); return toast("nama belum diisi ya"); }
+    if (!data.ucapan) { form.ucapan.focus(); return toast("tulis ucapan dulu ya"); }
+    const btn = $("#rsvp-btn"); btn.disabled = true; const old = btn.textContent; btn.textContent = "mengirim…";
+    try {
+      if (endpoint) {
+        await fetch(endpoint, { method: "POST", mode: "no-cors", body: JSON.stringify(data) });
+        setTimeout(loadWishes, 1500);
+      } else {
+        const arr = readLocal(); arr.unshift(data); writeLocal(arr);
+        renderWishes([...arr, ...sample]);
+      }
+      form.ucapan.value = "";
+      toast("terima kasih atas ucapannya!");
+    } catch { toast("gagal mengirim, coba lagi ya"); }
+    finally { btn.disabled = false; btn.textContent = old; }
+  });
+
+  /* ---------- Musik ---------- */
+  const audio = $("#audio"), mBtn = $("#music");
+  const setPlaying = on => { mBtn.classList.toggle("playing", on); mBtn.classList.toggle("paused", !on); };
+  function playMusic(){
+    audio.play().catch(() => { if (audio.error || audio.networkState === 3) mBtn.classList.remove("show"); });
+  }
+  if (C.musik) {
+    audio.src = C.musik;
+    audio.addEventListener("error", () => mBtn.classList.remove("show"));
+    audio.addEventListener("play", () => setPlaying(true));
+    audio.addEventListener("pause", () => setPlaying(false));
+    mBtn.addEventListener("click", () => audio.paused ? playMusic() : audio.pause());
+  }
+
+  /* ---------- Buka undangan ---------- */
+  $("#open-btn").addEventListener("click", () => {
+    $("#cover").classList.add("open");
+    document.body.classList.remove("locked");
+    $("#main").removeAttribute("aria-hidden");
+    setTimeout(() => { $("#cover").style.display = "none"; }, 1050);
+    if (C.musik) { mBtn.classList.add("show"); playMusic(); }
+    window.scrollTo({ top: 0 });
+  });
+
+  /* ---------- Muncul saat di-scroll ---------- */
+  const io = new IntersectionObserver(es => es.forEach(en => {
+    if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
+  }), { threshold: .12 });
+  document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+})();
+</script>
+</body>
+</html>
