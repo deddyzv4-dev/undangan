@@ -65,15 +65,6 @@ const CONFIG = {
     sumber: "QS. Ar-Rum: 21"
   },
 
-  // Warna dress code (kosongkan [] untuk menyembunyikan bagian ini)
-  dressCode: {
-    teks: "Kami akan sangat senang jika Anda berkenan menyesuaikan pakaian dengan palet warna hari bahagia kami.",
-    warna: ["#741b36", "#c98b95", "#efd9cf", "#f9f0e7", "#3a2a2c"]
-  },
-
-  // Foto galeri, contoh: ["foto/1.jpg", "foto/2.jpg"]. Kosong = ilustrasi contoh.
-  galeri: [],
-
   // File musik (mp3) di folder yang sama, atau URL. Kosongkan "" untuk mematikan musik.
   musik: "musik.mp3",
 
@@ -218,7 +209,7 @@ const CONFIG = {
   .salam-text b{font-family:var(--hand);font-weight:400;font-size:1.25em;color:var(--ink)}
 
   /* Mempelai */
-  .couple{display:grid;gap:10px;margin-top:20px}
+  .couple{display:grid;gap:30px;margin-top:24px}
   .portrait{position:relative;width:200px;height:250px;margin:0 auto 6px}
   .portrait .oval{position:absolute;left:24px;top:32px;width:152px;height:196px;border-radius:50%;overflow:hidden;background:var(--paper-2);display:grid;place-items:end center}
   .portrait .oval img{width:100%;height:100%;object-fit:cover}
@@ -229,7 +220,7 @@ const CONFIG = {
   .person p{color:var(--muted);font-size:.9rem}
   .ig{display:inline-flex;align-items:center;gap:6px;margin-top:10px;font-size:.85rem;color:var(--ink);text-decoration:none;padding:.3em 1em}
   .ig svg{width:15px;height:15px}
-  .and{font-size:4rem;color:var(--muted);line-height:.8;margin:6px 0}
+  .and{font-size:3.4rem;color:var(--muted);line-height:.8;margin:-6px 0}
 
   /* Acara */
   .events{display:grid;gap:26px;margin-top:26px}
@@ -243,32 +234,6 @@ const CONFIG = {
   .mapwrap{margin:16px 0 14px;padding:6px;border:1.5px solid var(--ink);border-radius:var(--sk2)}
   .mapwrap iframe{display:block;width:100%;height:170px;border:0;border-radius:200px 12px 180px 12px/12px 180px 12px 200px;filter:grayscale(1) sepia(.35) contrast(.92);background:var(--paper-2)}
   .event .actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
-
-  /* Galeri */
-  .gallery{display:grid;grid-template-columns:1fr 1fr;gap:18px 14px;margin-top:26px;padding:0 4px}
-  .polaroid{background:#fffdf9;padding:8px 8px 30px;box-shadow:0 6px 16px -10px rgba(74,21,38,.5);position:relative;transform:rotate(var(--r,-2deg));transition:transform .3s}
-  .polaroid:nth-child(even){--r:2.5deg;margin-top:14px}
-  .polaroid:nth-child(3n){--r:-1deg}
-  .polaroid:hover{transform:rotate(0) scale(1.03)}
-  .polaroid::before{content:"";position:absolute;top:-10px;left:50%;width:58px;height:20px;transform:translateX(-50%) rotate(-4deg);background:rgba(201,139,149,.38);border-left:1px dashed rgba(116,27,54,.25);border-right:1px dashed rgba(116,27,54,.25)}
-  .polaroid .ph{aspect-ratio:4/5;background:var(--paper-2);display:grid;place-items:center;overflow:hidden}
-  .polaroid .ph img{width:100%;height:100%;object-fit:cover}
-  .polaroid .ph svg{width:70%;max-height:80%}
-  .polaroid figcaption{position:absolute;bottom:4px;left:0;right:0;font-family:var(--hand);color:var(--ink);font-size:1.05rem}
-  button.polaroid{display:block;width:100%;text-align:center}
-  .ph-note{margin-top:16px;font-size:.8rem;color:var(--muted)}
-  dialog#lightbox{border:0;background:transparent;max-width:100vw;max-height:100vh;width:100vw;height:100vh;padding:0}
-  dialog#lightbox::backdrop{background:rgba(42,10,20,.9)}
-  .lb-wrap{width:100%;height:100%;display:grid;place-items:center;padding:56px 12px}
-  .lb-wrap img{max-height:82vh;max-width:100%;object-fit:contain;border:8px solid #fffdf9}
-  .lb-btn{position:fixed;width:46px;height:46px;border-radius:50%;background:var(--paper);color:var(--ink);display:grid;place-items:center;font-size:1.5rem}
-  .lb-close{top:14px;right:14px}.lb-prev{left:12px;top:50%}.lb-next{right:12px;top:50%}
-
-  /* Dress code */
-  .swatches{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:18px}
-  .swatches span{width:52px;height:46px;border:1.5px solid var(--ink);border-radius:58% 42% 55% 45%/48% 60% 40% 52%}
-  .swatches span:nth-child(2n){border-radius:40% 60% 45% 55%/60% 45% 55% 40%}
-  .swatches span:nth-child(3n){border-radius:55% 45% 62% 38%/42% 55% 45% 58%}
 
   /* RSVP */
   form.rsvp{text-align:left;display:grid;gap:22px;margin-top:22px}
@@ -288,9 +253,7 @@ const CONFIG = {
   .radios input:focus-visible + i{outline:2px dashed var(--ink);outline-offset:3px}
   .form-note{font-size:.78rem;color:var(--muted);padding:10px 14px;border:1px dashed var(--ink);border-radius:var(--sk)}
   form.rsvp .btn{justify-self:center}
-  .stats{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin:34px 0 16px;font-size:.88rem;color:var(--muted)}
-  .stats b{font-family:var(--hand);font-weight:400;font-size:1.5rem;color:var(--ink);margin-right:4px}
-  .wishes{display:grid;gap:14px;max-height:540px;overflow-y:auto;padding:6px 6px 10px;text-align:left;scrollbar-width:thin}
+  .wishes{display:grid;gap:14px;margin-top:34px;max-height:540px;overflow-y:auto;padding:6px 6px 10px;text-align:left;scrollbar-width:thin}
   .wish{padding:14px 18px;background:rgba(255,255,255,.3)}
   .wish:nth-child(even){border-radius:var(--sk2)}
   .wish .top{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
@@ -351,8 +314,6 @@ const CONFIG = {
   @media (min-width:640px){
     html{background:var(--ink)}
     main{margin:28px auto;box-shadow:0 30px 60px -30px rgba(0,0,0,.6);border-radius:4px}
-    .couple{grid-template-columns:1fr auto 1fr;align-items:start}
-    .and{align-self:center}
   }
 </style>
 </head>
@@ -694,7 +655,7 @@ const CONFIG = {
   <svg class="float-spark" style="right:10%;bottom:26%;animation-delay:-.5s" viewBox="0 0 20 20" aria-hidden="true"><use href="#sparkle"/></svg>
 
   <div class="cover-inner">
-    <div class="eyebrow">the wedding of</div>
+    <div class="eyebrow">The Wedding of</div>
     <svg class="ill crest" viewBox="0 0 360 350" aria-hidden="true">
       <g>
         <use href="#disco" x="30" y="2" width="34" height="45"/>
@@ -722,10 +683,10 @@ const CONFIG = {
     <div class="guest">
       <small>Kepada Yth. Bapak/Ibu/Saudara/i</small>
       <div class="guest-name" id="guest-name">Tamu Undangan</div>
-      <div class="note">mohon maaf bila ada kesalahan penulisan nama &amp; gelar</div>
+      <div class="note">Mohon maaf bila ada kesalahan penulisan nama &amp; gelar</div>
     </div>
     <button class="btn solid" id="open-btn">
-      buka undangan
+      Buka Undangan
     </button>
   </div>
 </div>
@@ -739,7 +700,7 @@ const CONFIG = {
       <h2 class="lettering hand">You're invited
         <svg class="ill bow" viewBox="0 0 80 56" aria-hidden="true"><use href="#bow"/></svg>
       </h2>
-      <p class="invite-lead">dengan penuh suka cita,<br>kami mengundang Anda ke pernikahan</p>
+      <p class="invite-lead">Dengan penuh suka cita,<br>kami mengundang Anda ke pernikahan</p>
       <div class="hero-couple">
         <div class="hero-names script" id="hero-pria"></div>
         <div class="hero-full" id="hero-pria-full"></div>
@@ -760,10 +721,10 @@ const CONFIG = {
         <svg class="ill cbow b" viewBox="0 0 80 56" aria-hidden="true"><use href="#bow"/></svg>
         <svg class="ill cbow c" viewBox="0 0 80 56" aria-hidden="true"><use href="#bow"/></svg>
         <svg class="ill cbow d" viewBox="0 0 80 56" aria-hidden="true"><use href="#bow"/></svg>
-        <div class="cd-title">sampai jumpa dalam…</div>
+        <div class="cd-title">Sampai jumpa dalam…</div>
         <div id="countdown"></div>
       </div>
-      <a class="btn" id="hero-cal" target="_blank" rel="noopener">simpan ke kalender</a>
+      <a class="btn" id="hero-cal" target="_blank" rel="noopener">Simpan ke Kalender</a>
     </div>
     <svg class="ill divider" viewBox="0 0 300 70" aria-hidden="true"><use href="#div-ribbon"/></svg>
   </section>
@@ -779,7 +740,7 @@ const CONFIG = {
 
   <section id="mempelai">
     <div class="reveal">
-      <div class="head"><span class="kick">bride &amp; groom</span><h2 class="hand">mempelai</h2>
+      <div class="head"><span class="kick">Bride &amp; Groom</span><h2 class="hand">Mempelai</h2>
         <svg class="s1 ill" viewBox="0 0 20 20" aria-hidden="true"><use href="#sparkle"/></svg>
         <svg class="s2 ill" viewBox="0 0 20 20" aria-hidden="true"><use href="#sparkle"/></svg></div>
     </div>
@@ -789,79 +750,61 @@ const CONFIG = {
 
   <section id="acara">
     <div class="reveal">
-      <div class="head"><span class="kick">save the date</span><h2 class="hand">rangkaian acara</h2>
+      <div class="head"><span class="kick">Save the Date</span><h2 class="hand">Rangkaian Acara</h2>
         <svg class="s1 ill" viewBox="0 0 20 20" aria-hidden="true"><use href="#sparkle"/></svg></div>
       <p class="sub">Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir.</p>
     </div>
     <div class="events" id="events"></div>
-  </section>
-
-  <section id="dresscode">
-    <div class="reveal">
-      <div class="head"><span class="kick">what to wear</span><h2 class="hand">dress code</h2>
-        <svg class="s1 ill" viewBox="0 0 20 20" aria-hidden="true"><use href="#sparkle"/></svg></div>
-      <p class="sub" id="dc-text"></p>
-      <div class="swatches" id="swatches"></div>
-    </div>
-  </section>
-
-  <section id="galeri">
-    <div class="reveal">
-      <div class="head"><span class="kick">our moments</span><h2 class="hand">galeri</h2>
-        <svg class="s1 ill" viewBox="0 0 20 20" aria-hidden="true"><use href="#sparkle"/></svg></div>
-    </div>
-    <div class="gallery reveal" id="gallery"></div>
-    <p class="ph-note" id="ph-note" hidden>Ilustrasi di atas hanya contoh — ganti dengan foto kalian di bagian <code>galeri</code>.</p>
     <svg class="ill divider" viewBox="0 0 300 70" aria-hidden="true"><use href="#div-ribbon"/></svg>
   </section>
 
+
   <section id="rsvp">
     <div class="reveal">
-      <div class="head"><span class="kick">kindly reply</span><h2 class="hand">kabar kehadiran</h2>
+      <div class="head"><span class="kick">Kindly Reply</span><h2 class="hand">Kabar Kehadiran</h2>
         <svg class="s1 ill" viewBox="0 0 20 20" aria-hidden="true"><use href="#sparkle"/></svg></div>
       <p class="sub">Kehadiran dan doa restu Anda adalah hadiah terindah bagi kami.</p>
     </div>
     <form class="rsvp reveal" id="rsvp-form" novalidate>
-      <label class="field"><span>nama</span>
-        <input name="nama" id="f-nama" maxlength="80" autocomplete="name" required placeholder="nama Anda">
+      <label class="field"><span>Nama</span>
+        <input name="nama" id="f-nama" maxlength="80" autocomplete="name" required placeholder="Nama Anda">
       </label>
       <div class="field" role="radiogroup" aria-label="Kehadiran">
-        <span>apakah Anda akan hadir?</span>
+        <span>Apakah Anda akan hadir?</span>
         <div class="radios">
-          <label><input type="radio" name="kehadiran" value="Hadir" checked><i></i>ya, saya akan hadir</label>
-          <label><input type="radio" name="kehadiran" value="Tidak Hadir"><i></i>maaf, tidak bisa hadir</label>
-          <label><input type="radio" name="kehadiran" value="Masih Ragu"><i></i>masih ragu</label>
+          <label><input type="radio" name="kehadiran" value="Hadir" checked><i></i>Ya, saya akan hadir</label>
+          <label><input type="radio" name="kehadiran" value="Tidak Hadir"><i></i>Maaf, tidak bisa hadir</label>
+          <label><input type="radio" name="kehadiran" value="Masih Ragu"><i></i>Masih ragu</label>
         </div>
       </div>
-      <label class="field" id="jumlah-wrap"><span>jumlah tamu</span>
+      <label class="field" id="jumlah-wrap"><span>Jumlah tamu</span>
         <select name="jumlah">
           <option value="1">1 orang</option><option value="2" selected>2 orang</option>
           <option value="3">3 orang</option><option value="4">4 orang</option>
         </select>
       </label>
-      <label class="field"><span>ucapan &amp; doa</span>
-        <textarea name="ucapan" maxlength="500" required placeholder="tulis ucapan dan doa untuk kami…"></textarea>
+      <label class="field"><span>Ucapan &amp; doa</span>
+        <textarea name="ucapan" maxlength="500" required placeholder="Tulis ucapan dan doa untuk kami…"></textarea>
       </label>
       <p class="form-note" id="demo-note" hidden>Mode contoh: ucapan baru tersimpan di perangkat ini saja. Hubungkan Google Sheets (lihat README) agar semua tamu bisa saling melihat ucapan.</p>
-      <button class="btn solid" type="submit" id="rsvp-btn">kirim ucapan</button>
+      <button class="btn solid" type="submit" id="rsvp-btn">Kirim Ucapan</button>
     </form>
-    <div class="stats" id="stats"></div>
-    <div class="wishes" id="wishes"><div class="empty">memuat ucapan…</div></div>
+    <div class="wishes" id="wishes"><div class="empty">Memuat ucapan…</div></div>
   </section>
 
   <section id="amplop">
     <div class="reveal">
-      <div class="head"><span class="kick">wedding gift</span><h2 class="hand">amplop digital</h2>
+      <div class="head"><span class="kick">Wedding Gift</span><h2 class="hand">Amplop Digital</h2>
         <svg class="s1 ill" viewBox="0 0 20 20" aria-hidden="true"><use href="#sparkle"/></svg></div>
       <p class="sub">Doa restu Anda sudah lebih dari cukup. Namun jika ingin memberikan tanda kasih, dapat melalui:</p>
     </div>
     <div class="tabs reveal" role="tablist">
-      <button role="tab" aria-selected="true" aria-controls="tab-mempelai" id="t-mempelai">mempelai</button>
-      <button role="tab" aria-selected="false" aria-controls="tab-ortu" id="t-ortu">orang tua</button>
+      <button role="tab" aria-selected="true" aria-controls="tab-mempelai" id="t-mempelai">Mempelai</button>
+      <button role="tab" aria-selected="false" aria-controls="tab-ortu" id="t-ortu">Orang Tua</button>
     </div>
     <div id="tab-mempelai" role="tabpanel" aria-labelledby="t-mempelai" class="acc-list"></div>
     <div id="tab-ortu" role="tabpanel" aria-labelledby="t-ortu" class="acc-list" hidden></div>
-    <div class="gift sk reveal" id="gift"></div>
+    <div class="gift sk reveal" id="kado-box"></div>
   </section>
 
   <section id="penutup">
@@ -880,13 +823,13 @@ const CONFIG = {
       </svg>
       <p class="sub" style="margin-top:16px">Atas kehadiran dan doa restu Bapak/Ibu/Saudara/i, kami ucapkan terima kasih.</p>
       <p class="salam" id="salam-close"></p>
-      <p style="color:var(--muted);font-size:.9rem;margin-top:14px">kami yang berbahagia,</p>
+      <p style="color:var(--muted);font-size:.9rem;margin-top:14px">Kami yang berbahagia,</p>
       <div class="names script" id="closing-names"></div>
-      <p style="color:var(--muted);font-size:.88rem;margin-top:6px">beserta keluarga besar</p>
+      <p style="color:var(--muted);font-size:.88rem;margin-top:6px">Beserta keluarga besar</p>
     </div>
     <svg class="ill divider" viewBox="0 0 320 90" aria-hidden="true"><use href="#div-roses"/></svg>
   </section>
-  <footer>dibuat dengan cinta &amp; sedikit bulu kucing</footer>
+  <footer>Dibuat dengan cinta &amp; sedikit bulu kucing</footer>
 </main>
 
 <button id="music" class="paused" aria-label="Putar / jeda musik">
@@ -896,13 +839,6 @@ const CONFIG = {
   </svg>
 </button>
 <audio id="audio" loop preload="none"></audio>
-
-<dialog id="lightbox" aria-label="Foto">
-  <div class="lb-wrap"><img id="lb-img" alt=""></div>
-  <button class="lb-btn lb-close" aria-label="Tutup">×</button>
-  <button class="lb-btn lb-prev" aria-label="Sebelumnya">‹</button>
-  <button class="lb-btn lb-next" aria-label="Berikutnya">›</button>
-</dialog>
 
 <div id="toast" role="status" aria-live="polite"></div>
 
@@ -969,7 +905,7 @@ const CONFIG = {
       <div class="he-p">${esc(ev.tempat)}</div></div>`).join("");
   $("#closing-names").innerHTML = namesHTML;
   $("#crest-date").textContent = fmt(utama.mulai, { day:"2-digit", month:"2-digit", year:"2-digit" }).replace(/\//g, " · ");
-  $("#hero-month").textContent = fmt(utama.mulai, { month:"long" }).toLowerCase();
+  $("#hero-month").textContent = fmt(utama.mulai, { month:"long" });
   $("#hero-dd").textContent = fmt(utama.mulai, { day:"numeric" });
   $("#hero-yy").textContent = fmt(utama.mulai, { year:"numeric" });
   $("#hero-day").textContent = fmtTanggal(utama.mulai);
@@ -1011,9 +947,9 @@ const CONFIG = {
   const cdEl = $("#countdown");
   function tick(){
     const d = target - Date.now();
-    if (d <= 0) { cdEl.innerHTML = `<div class="cd-done">hari bahagia telah tiba!</div>`; return false; }
+    if (d <= 0) { cdEl.innerHTML = `<div class="cd-done">Hari bahagia telah tiba!</div>`; return false; }
     const v = [Math.floor(d/864e5), Math.floor(d/36e5)%24, Math.floor(d/6e4)%60, Math.floor(d/1e3)%60];
-    const l = ["hari","jam","menit","detik"];
+    const l = ["Hari","Jam","Menit","Detik"];
     cdEl.innerHTML = `<div class="countdown">${v.map((n,i)=>`<div class="cd"><b>${String(n).padStart(2,"0")}</b><span>${l[i]}</span></div>`).join("")}</div>`;
     return true;
   }
@@ -1054,41 +990,17 @@ const CONFIG = {
     <article class="event ${i % 2 ? "sk2" : "sk"} reveal">
       <div class="icon">${doodle(IKON[ev.ikon] || "rings")}</div>
       <h3 class="hand">${esc(ev.judul)}</h3>
-      <div class="when">${esc(fmtTanggal(ev.mulai))}<small>pukul ${esc(fmtJam(ev.mulai))} – ${esc(fmtJam(ev.selesai))} ${esc(C.labelZona)}</small></div>
+      <div class="when">${esc(fmtTanggal(ev.mulai))}<small>Pukul ${esc(fmtJam(ev.mulai))} – ${esc(fmtJam(ev.selesai))} ${esc(C.labelZona)}</small></div>
       <div class="place">${esc(ev.tempat)}</div>
       <div class="addr">${esc(ev.alamat)}</div>
       <div class="mapwrap"><iframe loading="lazy" title="Peta ${esc(ev.tempat)}" referrerpolicy="no-referrer-when-downgrade"
         src="https://maps.google.com/maps?q=${encodeURIComponent(ev.tempat + ", " + ev.alamat)}&z=15&output=embed"></iframe></div>
       <div class="actions">
-        <a class="btn" href="${esc(ev.maps)}" target="_blank" rel="noopener">lihat di peta</a>
-        <a class="btn" href="${gcal(ev)}" target="_blank" rel="noopener">simpan tanggal</a>
+        <a class="btn" href="${esc(ev.maps)}" target="_blank" rel="noopener">Lihat di Peta</a>
+        <a class="btn" href="${gcal(ev)}" target="_blank" rel="noopener">Simpan Tanggal</a>
       </div>
     </article>`).join("");
 
-  /* ---------- Dress code ---------- */
-  const dc = C.dressCode;
-  if (dc && dc.warna && dc.warna.length) {
-    $("#dc-text").textContent = dc.teks || "";
-    $("#swatches").innerHTML = dc.warna.map(w => `<span style="background:${esc(w)}" title="${esc(w)}"></span>`).join("");
-  } else $("#dresscode").remove();
-
-  /* ---------- Galeri ---------- */
-  const gal = $("#gallery");
-  if (C.galeri.length) {
-    gal.innerHTML = C.galeri.map((src, i) => `<button class="polaroid" aria-label="Lihat foto ${i+1}"><div class="ph"><img src="${esc(src)}" alt="Foto ${i+1}" loading="lazy"></div></button>`).join("");
-    const lb = $("#lightbox"), img = $("#lb-img"); let cur = 0;
-    const show = i => { cur = (i + C.galeri.length) % C.galeri.length; img.src = C.galeri[cur]; img.alt = `Foto ${cur+1}`; };
-    gal.querySelectorAll("button").forEach((b, i) => b.addEventListener("click", () => { show(i); lb.showModal(); }));
-    $(".lb-close").onclick = () => lb.close();
-    $(".lb-prev").onclick = () => show(cur - 1);
-    $(".lb-next").onclick = () => show(cur + 1);
-    lb.addEventListener("click", e => { if (e.target === lb || e.target.classList.contains("lb-wrap")) lb.close(); });
-    lb.addEventListener("keydown", e => { if (e.key === "ArrowLeft") show(cur-1); if (e.key === "ArrowRight") show(cur+1); });
-  } else {
-    const ph = [["cat-groom","deddy"],["cat-bride","lala"],["glasses","cheers!"],["cake","manis"],["rose","mawar"],["disco","dansa"]];
-    gal.innerHTML = ph.map(([id, cap]) => `<figure class="polaroid"><div class="ph">${doodle(id)}</div><figcaption>${cap}</figcaption></figure>`).join("");
-    $("#ph-note").hidden = false;
-  }
 
   /* ---------- Amplop ---------- */
   const accHTML = (a, lbl) => `
@@ -1099,14 +1011,14 @@ const CONFIG = {
         <div class="bank">${esc(a.bank)}</div>
         <div class="num">${esc(a.nomor)}</div>
         <div class="holder">a.n. ${esc(a.atasNama)}</div>
-        <button class="btn" data-copy="${esc(a.nomor)}">salin nomor</button>
+        <button class="btn" data-copy="${esc(a.nomor)}">Salin Nomor</button>
       </div>
     </div>`;
-  $("#tab-mempelai").innerHTML = C.amplop.mempelai.map(a => accHTML(a, "mempelai")).join("");
-  $("#tab-ortu").innerHTML = C.amplop.orangTua.map(a => accHTML(a, "orang tua")).join("");
+  $("#tab-mempelai").innerHTML = C.amplop.mempelai.map(a => accHTML(a, "Mempelai")).join("");
+  $("#tab-ortu").innerHTML = C.amplop.orangTua.map(a => accHTML(a, "Orang tua")).join("");
   document.addEventListener("click", e => {
     const b = e.target.closest("[data-copy]");
-    if (b) copy(b.dataset.copy, b.dataset.msg || "nomor rekening disalin");
+    if (b) copy(b.dataset.copy, b.dataset.msg || "Nomor rekening disalin");
   });
   const tabs = [["#t-mempelai","#tab-mempelai"],["#t-ortu","#tab-ortu"]];
   tabs.forEach(([t, p]) => $(t).addEventListener("click", () => {
@@ -1115,10 +1027,10 @@ const CONFIG = {
   }));
   const k = C.amplop.kado;
   if (k && k.alamat) {
-    $("#gift").innerHTML = `${doodle("gift")}<h4>kirim kado</h4>
+    $("#kado-box").innerHTML = `${doodle("gift")}<h4>Kirim Kado</h4>
       <p><b style="color:var(--ink-2);font-weight:500">${esc(k.penerima)}</b><br>${esc(k.alamat)}</p>
-      <button class="btn" data-copy="${esc(k.penerima + ", " + k.alamat)}" data-msg="alamat disalin">salin alamat</button>`;
-  } else $("#gift").remove();
+      <button class="btn" data-copy="${esc(k.penerima + ", " + k.alamat)}" data-msg="Alamat disalin">Salin Alamat</button>`;
+  } else $("#kado-box").remove();
 
   /* ---------- RSVP & Ucapan ---------- */
   const LS = "undangan-ucapan";
@@ -1127,7 +1039,7 @@ const CONFIG = {
   const ago = t => {
     const s = (Date.now() - new Date(t).getTime()) / 1000;
     if (!isFinite(s)) return "";
-    if (s < 60) return "baru saja";
+    if (s < 60) return "Baru saja";
     if (s < 3600) return `${Math.floor(s/60)} menit lalu`;
     if (s < 86400) return `${Math.floor(s/3600)} jam lalu`;
     if (s < 2592000) return `${Math.floor(s/86400)} hari lalu`;
@@ -1140,9 +1052,6 @@ const CONFIG = {
 
   function renderWishes(list){
     const box = $("#wishes");
-    const hadir = list.filter(w => w.kehadiran === "Hadir").length;
-    const tidak = list.filter(w => w.kehadiran === "Tidak Hadir").length;
-    $("#stats").innerHTML = `<span><b>${list.length}</b>ucapan</span><span><b>${hadir}</b>hadir</span><span><b>${tidak}</b>berhalangan</span>`;
     if (!list.length) { box.innerHTML = `<div class="empty">Belum ada ucapan. Jadilah yang pertama!</div>`; return; }
     box.innerHTML = list.map(w => `
       <div class="wish sk"><div class="top"><span class="nm">${esc(w.nama || "Tamu")}</span><span class="bd">${esc(w.kehadiran || "")}</span></div>
@@ -1169,9 +1078,9 @@ const CONFIG = {
       jumlah: form.kehadiran.value === "Tidak Hadir" ? 0 : Number(form.jumlah.value),
       ucapan: form.ucapan.value.trim(), waktu: new Date().toISOString()
     };
-    if (!data.nama) { form.nama.focus(); return toast("nama belum diisi ya"); }
-    if (!data.ucapan) { form.ucapan.focus(); return toast("tulis ucapan dulu ya"); }
-    const btn = $("#rsvp-btn"); btn.disabled = true; const old = btn.textContent; btn.textContent = "mengirim…";
+    if (!data.nama) { form.nama.focus(); return toast("Nama belum diisi, ya."); }
+    if (!data.ucapan) { form.ucapan.focus(); return toast("Tulis ucapan dulu, ya."); }
+    const btn = $("#rsvp-btn"); btn.disabled = true; const old = btn.textContent; btn.textContent = "Mengirim…";
     try {
       if (endpoint) {
         await fetch(endpoint, { method: "POST", mode: "no-cors", body: JSON.stringify(data) });
@@ -1181,8 +1090,8 @@ const CONFIG = {
         renderWishes([...arr, ...sample]);
       }
       form.ucapan.value = "";
-      toast("terima kasih atas ucapannya!");
-    } catch { toast("gagal mengirim, coba lagi ya"); }
+      toast("Terima kasih atas ucapannya!");
+    } catch { toast("Gagal mengirim, coba lagi, ya."); }
     finally { btn.disabled = false; btn.textContent = old; }
   });
 
