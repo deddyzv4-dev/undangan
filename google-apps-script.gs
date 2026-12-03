@@ -3,6 +3,8 @@
  * Cara pakai ada di README.md (bagian "Menghubungkan RSVP ke Google Sheets").
  */
 const NAMA_SHEET = 'Ucapan';
+// ID spreadsheet penyimpan (dari link docs.google.com/spreadsheets/d/<ID>/edit)
+const SPREADSHEET_ID = '1BqbWQzFW7_74NoeRv_H6Z7PK65GkIxjqakNcJPGYT4o';
 
 function doGet() {
   const rows = getSheet_().getDataRange().getValues().slice(1);
@@ -46,7 +48,7 @@ function bersih_(v, max) {
 }
 
 function getSheet_() {
-  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const ss = SpreadsheetApp.openById(SPREADSHEET_ID);
   let sh = ss.getSheetByName(NAMA_SHEET);
   if (!sh) {
     sh = ss.insertSheet(NAMA_SHEET);
